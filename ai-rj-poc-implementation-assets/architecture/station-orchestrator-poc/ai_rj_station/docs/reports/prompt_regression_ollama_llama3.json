@@ -1,0 +1,161 @@
+{
+ "writer": "ollama:llama3",
+ "n": 20,
+ "checks_passed": 4,
+ "first_try": 2,
+ "tone": {
+  "n": 20,
+  "mean": 0.972,
+  "p10": 0.867,
+  "min": 0.8,
+  "item_fails": 0,
+  "pass": true
+ },
+ "check_failures": [
+  [
+   "000-link",
+   "And now, we've got 'Static Hearts' by Nila Collective coming up. You can already feel the calm vibes settling in, right? It's got that dreamy intro before the beat drops...",
+   [
+    "too long: 30 words, limit 22",
+    "used_facts not copied from context",
+    "audit: over budget",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "001-weather_time",
+   "Hey there, it's 19:06 on this lovely Friday evening. We're looking at clear skies and a comfortable temperature of 27 degrees. Nothing like the perfect weather to enjoy some great tunes! And speaking of that, next up is 'Wildflower Blues'!",
+   [
+    "used_facts not copied from context",
+    "entities not present in context: ['Wildflower Blues']",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "002-link",
+   "Welcome to our evening show! It's 20:27, and we're feeling the warmth. Weather outside is partly cloudy at 29 degrees. Arun, thank you for that heartfelt message - Missing you, Chennai. Now, let's get into some calm vibes with The Synthetic Sparrows' '22 Summers'.",
+   [
+    "too long: 44 words, limit 39",
+    "used_facts not copied from context",
+    "audit: over budget",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "003-back_announce",
+   "We just wrapped up 'Electric Kolam' by The Filter Coffee Club - such a romantic tune! And, oh, the rain outside isn't bothering us here on Nila FM. Next up, it's 'Dance with the Rhythm'",
+   [
+    "used_facts not copied from context",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "004-link",
+   "It's getting hotter in Chennai, but we're staying calm with Bay of Bengal Band's 'Ennodu Vaa'.",
+   [
+    "too long: 16 words, limit 8",
+    "used_facts not copied from context",
+    "audit: over budget",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "005-news",
+   "Here's the latest from Nila FM. Metro line extension approved by council according to Metro Desk. This means commuters will have more options. Rain expected across the coast this evening, says Weather Desk. Perfect timing for a relaxing night out. Up next, 'Whispers in the Dark' by The Melodic Minds.",
+   [
+    "entities not present in context: ['Dark', 'Melodic Minds', 'Whispers']"
+   ]
+  ],
+  [
+   "006-link",
+   "Welcome to the morning vibe, folks! We've got '22 Summers' by The Synthetic Sparrows coming up.",
+   [
+    "used_facts not copied from context",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "008-link",
+   "Welcome to our morning show! As we head into the humid morning with temperatures at 31 degrees, let's get cozy with 'Jasmine Nights' by Nila Collective. It's the title track from their album Monsoon Diaries.",
+   [
+    "used_facts not copied from context",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "009-dedication",
+   "Warm greetings, Ravi! I love that message - 'Love you Amma' - so heartfelt. Next up, we have a beautiful track to ease into the afternoon, it's 'Rainy Days'!",
+   [
+    "used_facts not copied from context",
+    "entities not present in context: ['Days']",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "011-station_id",
+   "You're tuned to Nila FM, 91.1 - I'm RJ Nila, your host on this Monday morning!",
+   [
+    "used_facts not copied from context",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "012-break",
+   "Hey there! It's 12:41 AM and the weather outside is partly cloudy at 29 degrees. Thanks for tuning in, we appreciate it! And I want to give a huge shoutout to Meena who sent us a special dedication - congratulations on the new job, Meena! We're coming up with some great tunes now, next up will be 'The Long Way Home' by The Night Bus.",
+   [
+    "too long: 65 words, limit 40",
+    "numbers not present in context: ['12']",
+    "used_facts not copied from context",
+    "audit: over budget",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "013-promo",
+   "Good morning, everyone! We're already halfway through the day on this sunny Wednesday. You can request your favourite song on the app, as they say, 'Request your favourite song on the app.' Now, let's get to some great tunes with our next track, 'Sunrise Serenade'",
+   [
+    "used_facts not copied from context",
+    "entities not present in context: ['Serenade']",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "014-link",
+   "Waking up to another amazing morning! Priya wants to wish Anna a happy birthday, so lovely. Now, let's hit the highway with 'Highway Lights' by Nila Collective!",
+   [
+    "too long: 27 words, limit 22",
+    "used_facts not copied from context",
+    "entities not present in context: ['Waking']",
+    "audit: over budget",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "015-disclosure",
+   "Hey there, Nila FM listeners! It's your host RJ Arjun here. Just wanted to let you know that I'm an AI voice, and I'm excited to share the next track with you.",
+   [
+    "used_facts not copied from context",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "016-link",
+   "Get ready to swoon! 'மழை பாட்டு' by DJ Monsoon is up next!",
+   [
+    "too long: 15 words, limit 13",
+    "used_facts not copied from context",
+    "audit: over budget",
+    "audit: used_facts not a subset of context"
+   ]
+  ],
+  [
+   "017-tease",
+   "We're heading into the weekend with 'Paper Lanterns' by Meera K, romantic vibes only! Here's what I know about this track...",
+   [
+    "used_facts not copied from context",
+    "audit: used_facts not a subset of context"
+   ]
+  ]
+ ],
+ "tone_failures": []
+}

@@ -1,0 +1,14 @@
+# Daypart mapping (ENG-022): weekday + HH:MM ranges -> clock id. First matching rule wins; anything
+# not covered uses `default`. Ranges may wrap midnight (22:00-02:00 belongs to the start day).
+# Keep in step with content/programs.yaml (each program names its clock).
+default: default_hour
+dayparts:
+  - {name: morning_drive, days: weekdays, start: "06:00", end: "10:00", clock: morning_drive}
+  - {name: talk_hour, days: [sat, sun], start: "10:00", end: "11:00", clock: talk_hour}
+  - {name: night, days: all, start: "22:00", end: "02:00", clock: night}
+# Hard-timed slots (ENG-056): air AT these minutes of every hour, whatever clock is active. The
+# orchestrator fits the music before the boundary (shorter song / faded song / bed) so the item
+# starts on it. News only airs when content/news_sources.yaml has `enabled: true` (off by default
+# for FM compliance) and at least `min_items` headlines are available; otherwise the music continues.
+timed:
+  - {kind: news, at_minutes: [0, 30]}

@@ -1,0 +1,17 @@
+# Topic packs for long-form show blocks (ENG-077). Prompts, not facts: the RJ talks around the theme
+# without stating facts that are not in CONTEXT. Producers add/edit freely.
+morning:
+  - "Small habits that make a morning easier"
+  - "The best thing about the first cup of coffee or tea"
+  - "Songs that make the commute feel shorter"
+weekend:
+  - "Plans for a lazy Sunday"
+  - "Songs that remind you of school holidays"
+  - "Cooking something new this weekend"
+  - "The joy of an evening walk"
+night:
+  - "Songs for a quiet drive home"
+  - "The calm of a city after midnight"
+general:
+  - "A song that always lifts your mood"
+  - "Music for rainy days"

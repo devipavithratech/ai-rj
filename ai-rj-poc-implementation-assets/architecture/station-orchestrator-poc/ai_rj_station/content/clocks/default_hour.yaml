@@ -1,0 +1,25 @@
+# Default hour (~14 items). Slot kinds: plain, link, break, weather_time, back_announce, news, trivia,
+# dedication, station_id, jingle, promo, disclosure, show. category = rotation (A current hits,
+# B recurrents, C library), matched against track tags; falls back to any track when none match.
+# News is not in the cycle: it is a hard-timed slot at :00/:30 (see `timed:` in schedule.yaml).
+id: default_hour
+name: Default hour
+slots:
+  - {kind: station_id}
+  - {kind: disclosure, when: {every_n_hours: 3}}        # "you're listening to an AI host" (ENG-110)
+  - {kind: link, category: A}
+  - {kind: plain, category: B}
+  - {kind: weather_time, when: {weather_available: true}}
+  - {kind: plain, category: A}
+  - {kind: promo, id: house_requests}
+  - {kind: link, category: C}
+  - {kind: dedication, when: {has_dedication: true}}
+  - {kind: plain, category: B}
+  - {kind: jingle}
+  - {kind: back_announce}
+  - {kind: plain, category: A}
+  - {kind: trivia}
+  - {kind: link, category: B}
+  - {kind: plain, category: C}
+  - {kind: break}
+  - {kind: plain, category: A}

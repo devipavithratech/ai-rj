@@ -1,0 +1,607 @@
+# AI-RJ station (ENG-140): Icecast (listeners) <- Liquidsoap (playout) <- orchestrator (brain),
+# plus Postgres, Redis, API, the web edge (nginx), Prometheus and Grafana.
+#
+#   docker compose up -d --build                   the nine services of the ENG-140 plan, each with a
+#                                                    healthcheck: postgres, redis, icecast, liquidsoap,
+#                                                    orchestrator, api, web, prometheus, grafana
+#                                                    (+ the one-shot volume-init)
+#   docker compose --profile ops up -d             + Alertmanager (paging), Pushgateway, blackbox exporter,
+#                                                    listener probe, daily backups
+#   docker compose --profile logs up -d            + Loki + promtail (container logs in Grafana)
+#   docker compose --profile cdn up -d cdn         + CDN stand-in (nginx proxy_cache) in front of the web
+#                                                    edge on :CDN_PORT (default 8088; ENG-123 cached HLS)
+#   docker compose --profile storage up -d         + MinIO object store (ENG-098)
+#   docker compose --profile ha up -d              + standby Liquidsoap (ENG-097, Icecast fallback mount)
+#   docker compose --profile worker up -d          + Arq render worker (ENG-003; orchestrator RENDER_MODE=queue)
+#   docker compose --profile restore run --rm pitr-restore /backups/<ts> --db --target-time '<time>' --yes
+#                                                  point-in-time recovery (ENG-101, postgres stopped)
+#   docker compose -f docker-compose.yml -f ops/compose/docker-compose.secrets.yml up -d
+#                                                  secrets from files instead of env (ENG-099)
+# Profiles combine: `--profile ops --profile logs`. See DEPLOYMENT.md §3 and docs/runbooks/.
+name: ai-rj
+
+x-station-env: &station-env
+  TZ: ${TZ:-UTC}
+  LINK_SECONDS: ${LINK_SECONDS:-20}              # AI RJ link talk between songs (mirror / select flows)
+  DATA_DIR: /data
+  CONTENT_DIR: /content
+  DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://airj:${POSTGRES_PASSWORD:-airj-dev-password}@postgres:5432/airj}
+  REDIS_URL: redis://redis:6379/0
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token-change-me}
+  ICECAST_STATUS_URL: http://icecast:8000/status-json.xsl
+  LS_HOST: liquidsoap
+  LS_PORT: "1234"
+
+# Script writer / voice / safety settings, shared by the orchestrator and the API.
+x-ai-env: &ai-env
+  LLM: ${LLM:-auto}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  RJ_LLM_MODEL: ${RJ_LLM_MODEL:-claude-opus-5-5}
+  RJ_LLM_EFFORT: ${RJ_LLM_EFFORT:-low}
+  GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}      # required when LLM=adk (multi-agent + MCP + RAG path)
+  ADK_MODEL: ${ADK_MODEL:-gemini-flash-latest}
+  OLLAMA_URL: ${OLLAMA_URL:-}
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+  RJ_MODERATION: ${RJ_MODERATION:-heuristic}   # heuristic | anthropic | auto
+  RJ_ESCALATION_WEBHOOK: ${RJ_ESCALATION_WEBHOOK:-}
+  TTS: ${TTS:-auto}
+  TTS_VOICE: ${TTS_VOICE:-en-IN-NeerjaNeural}
+  TTS_FALLBACK_DIR: /data/fallback
+  AZURE_SPEECH_KEY: ${AZURE_SPEECH_KEY:-}
+  AZURE_SPEECH_REGION: ${AZURE_SPEECH_REGION:-}
+  ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+  PIPER_BIN: ${PIPER_BIN:-}
+  PIPER_MODEL: ${PIPER_MODEL:-}
+  PIPER_MODEL_LICENSE: ${PIPER_MODEL_LICENSE:-}
+  SARVAM_API_KEY: ${SARVAM_API_KEY:-}      # premium Tamil voice (provider: sarvam); empty = edge fallback
+  SARVAM_API_KEY_FILE: ${SARVAM_API_KEY_FILE:-}
+  SARVAM_MODEL: ${SARVAM_MODEL:-bulbul:v3}
+  SARVAM_VOICE: ${SARVAM_VOICE:-ishita}
+  RJ_LANGUAGE: ${RJ_LANGUAGE:-English}
+
+services:
+  icecast:
+    build: ./icecast
+    restart: unless-stopped
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD:-hackme}
+      ICECAST_ADMIN_PASSWORD: ${ICECAST_ADMIN_PASSWORD:-hackme-admin}
+      ICECAST_RELAY_PASSWORD: ${ICECAST_RELAY_PASSWORD:-hackme-relay}
+      ICECAST_HOSTNAME: ${PUBLIC_HOSTNAME:-localhost}
+      ICECAST_MAX_CLIENTS: ${ICECAST_MAX_CLIENTS:-200}
+      # Directory listing (ENG-095), off by default. `python tools/distribution.py --env` prints these
+      # from content/station.yaml; empty values fall back to the defaults in icecast/entrypoint.sh.
+      ICECAST_YP: ${ICECAST_YP:-0}
+      ICECAST_YP_URLS: ${ICECAST_YP_URLS:-}
+      ICECAST_YP_TIMEOUT: ${ICECAST_YP_TIMEOUT:-15}
+      ICECAST_STREAM_NAME: ${ICECAST_STREAM_NAME:-}
+      ICECAST_STREAM_DESCRIPTION: ${ICECAST_STREAM_DESCRIPTION:-}
+      ICECAST_STREAM_GENRE: ${ICECAST_STREAM_GENRE:-}
+      ICECAST_STREAM_URL: ${ICECAST_STREAM_URL:-}
+    ports:
+      - "8000:8000"                      # http://localhost:8000/live.mp3 and /live.aac
+
+  # One-shot: makes the shared HLS volume writable for the (non-root) Liquidsoap user.
+  volume-init:
+    image: busybox:1.36
+    command: ["sh", "-c", "mkdir -p /hls && chmod 1777 /hls"]
+    volumes:
+      - hls:/hls
+    restart: "no"
+
+  liquidsoap:
+    image: savonet/liquidsoap:v2.2.4     # pinned: station.liq targets Liquidsoap 2.2
+    restart: unless-stopped
+    command: ["/etc/liquidsoap/station.liq"]
+    environment:
+      ICECAST_HOST: icecast
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD:-hackme}
+      SAFE_DIR: /data/safe
+      EMERGENCY_DIR: /data/jingles
+      HLS_DIR: /hls
+      AAC_ENABLED: ${AAC_ENABLED:-true}
+      AUDIO_HARDENING: ${AUDIO_HARDENING:-true}
+      BLANK_MAX_S: ${BLANK_MAX_S:-5.}
+      LOUDNESS_TARGET_LUFS: ${LOUDNESS_TARGET_LUFS:--15.}   # ENG-066: on-air level (AC -20..-12 LUFS)
+      NOW_PLAYING_URL: http://api:8080/internal/now-playing
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token-change-me}
+      HARBOR_ENABLED: ${HARBOR_ENABLED:-true}
+      HARBOR_PASSWORD: ${HARBOR_PASSWORD:-hackme-live}
+      BROADCAST_DELAY_S: ${BROADCAST_DELAY_S:-7.}
+      CLIENT_FEED_URL: ${CLIENT_FEED_URL:-}
+      CLIENT_HARBOR_ENABLED: ${CLIENT_HARBOR_ENABLED:-false}
+      WAIT_BED_DIR: ${WAIT_BED_DIR:-}             # select flow: bed looped until a song is picked
+      MUSIC_SOURCE: ${MUSIC_SOURCE:-library}      # mirror: the feed is relayed only while the console says "Live stream"
+      RELAY_DEFAULT: ${RELAY_DEFAULT:-true}       # mirror: relay the feed at start-up until the orchestrator applies the console setting
+      TAKEOVER_SILENCE_S: ${TAKEOVER_SILENCE_S:-20}   # AIRJ-127: live stream / studio input silent this long = "RJ missing"
+      FEED_BLANK_GUARD: ${FEED_BLANK_GUARD:-false}   # silence detector over a relayed feed (off: see station.liq 4)
+      STALL_EXIT_S: ${STALL_EXIT_S:-30.}             # watchdog: exit (and restart) when no audio for this long
+    volumes:
+      - ./liquidsoap/station.liq:/etc/liquidsoap/station.liq:ro
+      - ./data:/data:ro                  # reads music, safe playlist, jingles and rendered items
+      - ${MUSIC_HOST_DIR:-./data/music}:/data/music:ro   # the songs folder (MUSIC_HOST_DIR in .env)
+      - hls:/hls                         # writes HLS segments, served by web under /hls/
+    ports:
+      # Harbor (live presenter / client feed push). Loopback only by default: set HARBOR_BIND=0.0.0.0
+      # and firewall it to the studio's IP to accept a remote live source.
+      - "${HARBOR_BIND:-127.0.0.1}:8005:8005"
+    depends_on:
+      icecast:
+        condition: service_healthy
+      volume-init:
+        condition: service_completed_successfully
+    # Healthy = the control port answers airj.status (the script is running and type-checked).
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/1234 && printf 'airj.status\\nquit\\n' >&3 && timeout 3 cat <&3 | grep -q role="]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+    # NOTE: the telnet port (1234) is deliberately NOT published; only the orchestrator/API reach it.
+
+  orchestrator:
+    build: ./orchestrator
+    restart: unless-stopped
+    environment:
+      <<: [*station-env, *ai-env]
+      TARGET_BUFFER_S: ${TARGET_BUFFER_S:-600}
+      CLOCK_SOURCE: ${CLOCK_SOURCE:-auto}       # auto = YAML clocks in content/clocks, else CLOCK_PATTERN
+      CLOCK_PATTERN: ${CLOCK_PATTERN:-link,plain,break,plain,plain}
+      SELECTOR: ${SELECTOR:-rules}
+      REVIEW_HORIZON_S: ${REVIEW_HORIZON_S:-1800}
+      DISCLOSURE_EVERY_MIN: ${DISCLOSURE_EVERY_MIN:-0}
+      WEATHER_LAT: ${WEATHER_LAT:-}
+      WEATHER_LON: ${WEATHER_LON:-}
+      WEATHER_TEXT: ${WEATHER_TEXT:-}
+      # MUSIC_SOURCE=feed: songs from CLIENT_FEED_URL (relayed by Liquidsoap), RJ breaks only (feed.py)
+      MUSIC_SOURCE: ${MUSIC_SOURCE:-library}
+      CLIENT_FEED_URL: ${CLIENT_FEED_URL:-}
+      FEED_BREAK_EVERY_S: ${FEED_BREAK_EVERY_S:-600}
+      FEED_FIRST_BREAK_S: ${FEED_FIRST_BREAK_S:-60}
+      FEED_MAX_WAIT_S: ${FEED_MAX_WAIT_S:-300}
+      FEED_BREAK_KINDS: ${FEED_BREAK_KINDS:-back_announce,weather_time,station_id,trivia,dedication,promo}
+      # MUSIC_SOURCE=mirror: the live stream is a signal (its RJ talking -> our AI RJ, a song -> our local song)
+      FEED_DEBOUNCE_S: ${FEED_DEBOUNCE_S:-5}
+      FEED_RJ_MIN_S: ${FEED_RJ_MIN_S:-20}
+      MIRROR_SYNC: ${MIRROR_SYNC:-boundary}
+      MIRROR_MATCH_TITLES: ${MIRROR_MATCH_TITLES:-0}
+      MIRROR_SONGS_ONLY_MAX_S: ${MIRROR_SONGS_ONLY_MAX_S:-1800}
+      # AIRJ-127: automatic AI-RJ takeover when the human RJ is missing (docs/runbooks/takeover.md)
+      TAKEOVER_ENABLED: ${TAKEOVER_ENABLED:-true}
+      TAKEOVER_SILENCE_S: ${TAKEOVER_SILENCE_S:-20}
+      TAKEOVER_START_GRACE_MIN: ${TAKEOVER_START_GRACE_MIN:-10}
+      TAKEOVER_HANDBACK: ${TAKEOVER_HANDBACK:-boundary}
+      # ENG-003: inline = render in this process (default); queue = Arq jobs on Redis (start --profile worker)
+      RENDER_MODE: ${RENDER_MODE:-inline}
+      RENDER_QUEUE: ${RENDER_QUEUE:-airj:render}
+      RENDER_TIMEOUT_S: ${RENDER_TIMEOUT_S:-180}
+      # ENG-098: local = files under DATA_DIR (default); s3 = S3/MinIO (start --profile storage), cached locally
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      STORAGE_CACHE_DIR: ${STORAGE_CACHE_DIR:-/data/objcache}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_BUCKET: ${S3_BUCKET:-airj-media}
+      S3_BUCKET_RENDERED: ${S3_BUCKET_RENDERED:-airj-rendered}
+      S3_PREFIX: ${S3_PREFIX:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      # ENG-063: optional Sentry error tracking (off while empty)
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+    volumes:
+      - ./data:/data
+      - ./content:/content:ro             # the API edits content; the orchestrator only reads it
+      - ${MUSIC_HOST_DIR:-./data/music}:/data/music:ro   # the songs folder (MUSIC_HOST_DIR in .env)
+    depends_on:
+      liquidsoap:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    # Liveness = status.json rewritten within 120 s (orchestrator/healthcheck.py, same as k8s).
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py", "--max-age", "120"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # postgres:16 + the pgvector extension (ENG-103; same data format as postgres:16, so existing pgdata
+  # volumes keep working). Continuous WAL archiving into the walarchive volume (ENG-101): with the
+  # nightly pg_basebackup from the backup service this allows point-in-time recovery (pitr-restore).
+  # Schema migrations (`alembic upgrade head`, e.g. 0002: genre TEXT[] / JSONB) run when the orchestrator
+  # and API start (models/store.py; DB_AUTO_MIGRATE=0 to run them by hand from orchestrator/).
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        mkdir -p /wal-archive && chown postgres:postgres /wal-archive && chmod 700 /wal-archive
+        exec docker-entrypoint.sh postgres \
+          -c hba_file=/etc/postgresql/pg_hba.conf \
+          -c wal_level=replica -c archive_mode=on -c archive_timeout=$${WAL_ARCHIVE_TIMEOUT_S:-300} \
+          -c 'archive_command=test ! -f /wal-archive/%f && cp %p /wal-archive/%f.tmp && mv /wal-archive/%f.tmp /wal-archive/%f' \
+          -c max_wal_senders=4
+    environment:
+      POSTGRES_DB: airj
+      POSTGRES_USER: airj
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-airj-dev-password}
+      WAL_ARCHIVE_TIMEOUT_S: ${WAL_ARCHIVE_TIMEOUT_S:-300}    # max data loss window for PITR (seconds)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - walarchive:/wal-archive
+      - ./ops/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airj -d airj"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: [*station-env, *ai-env]
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-dev-admin-token-change-me}   # break-glass Super Admin login (AIRJ-147)
+      ADMIN_TOKEN_ENABLED: ${ADMIN_TOKEN_ENABLED:-1}          # 0 once named admin accounts exist
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}       # first start only: create this Super Admin
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-} # (password change forced at first sign-in)
+      ADMIN_BOOTSTRAP_NAME: ${ADMIN_BOOTSTRAP_NAME:-Station Admin}
+      AUTH_SESSION_IDLE_MIN: ${AUTH_SESSION_IDLE_MIN:-720}    # admin session: sign out after inactivity
+      AUTH_SESSION_MAX_HOURS: ${AUTH_SESSION_MAX_HOURS:-24}   # admin session: absolute lifetime
+      AUTH_MAX_FAILED_LOGINS: ${AUTH_MAX_FAILED_LOGINS:-5}    # then the account locks for AUTH_LOCK_MINUTES
+      AUTH_LOCK_MINUTES: ${AUTH_LOCK_MINUTES:-15}
+      AUTH_PASSWORD_MIN_LENGTH: ${AUTH_PASSWORD_MIN_LENGTH:-10}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-auto}         # auto = Secure cookie when served over https
+      PUBLIC_URL: ${PUBLIC_URL:-}                       # absolute stream URLs in /listen.pls|m3u|xspf (ENG-095)
+      LIBRARY_UPLOAD_MAX_MB: ${LIBRARY_UPLOAD_MAX_MB:-200}   # admin Library upload (keep nginx in step)
+      LISTEN_EVENTS_PER_MIN: ${LISTEN_EVENTS_PER_MIN:-30}    # player session beacons per IP (0 = off)
+      LS_TIMEOUT_S: ${LS_TIMEOUT_S:-3}                  # Liquidsoap telnet (emergency jingle, dump)
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}        # uploads also go to S3/MinIO when s3
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_BUCKET: ${S3_BUCKET:-airj-media}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}                       # ENG-063, server-side errors
+      SENTRY_DSN_WEB: ${SENTRY_DSN_WEB:-}               # browser DSN handed to the player/console
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+    volumes:
+      - ./data:/data
+      - ./content:/content                # read-write: admin edits programs/personas/clocks
+      - ${MUSIC_HOST_DIR:-./data/music}:/data/music:ro   # the songs folder (MUSIC_HOST_DIR in .env)
+    ports:
+      - "127.0.0.1:8080:8080"            # direct access for local debugging; public traffic goes via web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  web:
+    build:                               # React (Vite) build + nginx edge, see ops/web/Dockerfile
+      context: .
+      dockerfile: ops/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      NGINX_RESOLVER: 127.0.0.11         # Docker's embedded DNS
+      API_UPSTREAM: api:8080
+      ICECAST_UPSTREAM: icecast:8000
+      NGINX_TRUSTED_PROXY: ${NGINX_TRUSTED_PROXY:-127.0.0.1/32}
+    volumes:
+      - ./web/nginx.conf:/etc/nginx/templates/default.conf.template:ro   # edit + restart, no rebuild
+      - hls:/data/hls:ro
+    ports:
+      - "${WEB_PORT:-80}:80"             # player + /api/ + /hls/ + /live.mp3 on one origin
+    depends_on:
+      - api
+      - icecast
+
+  # ---------------------------------------------------------------- monitoring core (ENG-063/140)
+  # Prometheus + Grafana are part of the default start (the plan's nine services). Scrape targets that
+  # only exist with `--profile ops` (alertmanager, pushgateway, blackbox) show as down until it runs.
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d",
+              "--web.enable-lifecycle"]
+    volumes:
+      - ./ops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - promdata:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin-change-me}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    depends_on:
+      - prometheus
+
+  # ---------------------------------------------------------------- profile: ops (ENG-063/064/065/101)
+  # Paging (ENG-064): ops/alertmanager/alertmanager.yml is a template rendered from these variables by
+  # ops/alertmanager/entrypoint.sh. Put real keys in .env or *_FILE secrets, never in git.
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    profiles: [ops]
+    restart: unless-stopped
+    entrypoint: ["sh", "/etc/alertmanager/entrypoint.sh"]
+    environment:
+      ALERT_PAGERDUTY_ROUTING_KEY: ${ALERT_PAGERDUTY_ROUTING_KEY:-}     # PagerDuty Events v2 integration key
+      ALERT_PAGERDUTY_ROUTING_KEY_FILE: ${ALERT_PAGERDUTY_ROUTING_KEY_FILE:-}
+      ALERT_PAGERDUTY_URL: ${ALERT_PAGERDUTY_URL:-}                     # empty = PagerDuty's own endpoint
+      ALERT_ONCALL_WEBHOOK_URL: ${ALERT_ONCALL_WEBHOOK_URL:-}           # critical: second paging channel
+      ALERT_TEAM_WEBHOOK_URL: ${ALERT_TEAM_WEBHOOK_URL:-}               # warnings
+    volumes:
+      - ./ops/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./ops/alertmanager/entrypoint.sh:/etc/alertmanager/entrypoint.sh:ro
+    ports:
+      - "127.0.0.1:${ALERTMANAGER_PORT:-9093}:9093"
+
+  pushgateway:
+    image: prom/pushgateway:v1.9.0
+    profiles: [ops]
+    restart: unless-stopped
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.25.0
+    profiles: [ops]
+    restart: unless-stopped
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes:
+      - ./ops/blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+
+  # Same-host listener probe -> Pushgateway. For a true outside-in check run the same command
+  # from another machine/region (docs/runbooks/on-call.md) and point it at the public URL.
+  # Records 55 s of every minute, so silence (SilenceOnStream) and loudness drift are seen as they
+  # happen; it also pushes silence_seconds_on_stream, loudness_lufs_* and stream_bitrate_out.
+  probe:
+    build: ./orchestrator
+    profiles: [ops]
+    restart: unless-stopped
+    command: ["python", "/ops/probe/probe_push.py", "${PROBE_URL:-http://icecast:8000/live.mp3}",
+              "${PROBE_SECONDS:-55}", "--every", "${PROBE_EVERY_S:-60}", "--pushgateway", "http://pushgateway:9091"]
+    environment:
+      PROBE_SCRIPT: /app/probe.py
+      PROBE_INSTANCE: compose-local
+    volumes:
+      - ./ops/probe:/ops/probe:ro
+    depends_on:
+      - pushgateway
+      - icecast
+
+  # Daily backup at ~02:00 UTC (ENG-101). Manual run: docker compose run --rm backup /scripts/backup.sh
+  backup:
+    image: postgres:16
+    profiles: [ops]
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          now=$$(date -u +%s); next=$$(date -u -d "tomorrow 02:00" +%s)
+          sleep $$((next - now))
+          sh /scripts/backup.sh || echo "backup FAILED"
+        done
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://airj:${POSTGRES_PASSWORD:-airj-dev-password}@postgres:5432/airj}
+      BACKUP_DIR: /backups
+      DATA_DIR: /data
+      CONTENT_DIR: /content
+      RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+      BACKUP_S3_URI: ${BACKUP_S3_URI:-}
+      PG_BASEBACKUP: ${PG_BASEBACKUP:-auto}      # base backup for PITR next to the dump (ENG-101)
+      WAL_ARCHIVE_DIR: /wal-archive              # pruned to the oldest kept base backup
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./data:/data:ro
+      - ./content:/content:ro
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+      - walarchive:/wal-archive
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ---------------------------------------------------------------- profile: restore (ENG-101)
+  # Point-in-time recovery into the pgdata volume from a base backup + the WAL archive. Stop writers
+  # and Postgres first, then start Postgres again: it replays WAL to the target and promotes.
+  #   docker compose stop orchestrator api worker postgres
+  #   docker compose --profile restore run --rm pitr-restore /backups/<ts> --db --target-time '2026-10-08 09:30:00+00' --yes
+  #   docker compose up -d postgres && docker compose logs -f postgres     ("recovery stopping before ...")
+  pitr-restore:
+    image: pgvector/pgvector:pg16
+    profiles: [restore]
+    restart: "no"
+    entrypoint: ["sh", "/scripts/restore.sh"]
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      WAL_ARCHIVE_DIR: /wal-archive
+      DATA_DIR: /data
+      CONTENT_DIR: /content
+    volumes:
+      - ./scripts:/scripts:ro
+      - ${BACKUP_HOST_DIR:-./backups}:/backups:ro
+      - pgdata:/var/lib/postgresql/data
+      - walarchive:/wal-archive:ro
+
+  # ---------------------------------------------------------------- profile: logs (ENG-063, optional)
+  loki:
+    image: grafana/loki:3.1.1
+    profiles: [logs]
+    restart: unless-stopped
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./ops/loki/loki.yml:/etc/loki/loki.yml:ro
+      - lokidata:/loki
+
+  promtail:
+    image: grafana/promtail:3.1.1
+    profiles: [logs]
+    restart: unless-stopped
+    command: ["-config.file=/etc/promtail/promtail.yml"]
+    volumes:
+      - ./ops/loki/promtail.yml:/etc/promtail/promtail.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - loki
+
+  # ---------------------------------------------------------------- profile: cdn (ENG-123)
+  # Stand-in for a CDN edge in front of the web edge (ops/cdn/nginx.conf): caches HLS segments for
+  # 10 min and the playlists for 1 s, and serves the cached copies while the origin is down
+  # (proxy_cache_use_stale), so HLS listeners ride out a short web-edge outage. Everything else is
+  # passed through uncached. Listeners: http://localhost:8088/hls/live.m3u8 (CDN_PORT)
+  cdn:
+    image: nginx:1.27-alpine
+    profiles: [cdn]
+    restart: unless-stopped
+    environment:
+      CDN_ORIGIN: ${CDN_ORIGIN:-web:80}
+      NGINX_RESOLVER: 127.0.0.11
+    volumes:
+      - ./ops/cdn/nginx.conf:/etc/nginx/templates/default.conf.template:ro
+    tmpfs:
+      - /var/cache/nginx-cdn
+    ports:
+      - "${CDN_PORT:-8088}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/cdn-healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    # no depends_on: a CDN edge keeps running (and serving its cache) while the origin is down
+
+  # ---------------------------------------------------------------- profile: storage (ENG-098)
+  # S3-compatible object store for the music library, rendered segments and off-site backups.
+  # Media goes through orchestrator/storage.py: set on the orchestrator / worker
+  #   STORAGE_BACKEND=s3 S3_ENDPOINT_URL=http://minio:9000 S3_BUCKET=airj-media S3_BUCKET_RENDERED=airj-rendered
+  #   S3_ACCESS_KEY_ID=$MINIO_ROOT_USER S3_SECRET_ACCESS_KEY=$MINIO_ROOT_PASSWORD (or *_FILE secrets)
+  # and upload the library with `python ingest.py /data/music --upload`. Playout still reads local
+  # files: objects are fetched into DATA_DIR/objcache (STORAGE_CACHE_DIR) before they are pushed.
+  # NOTE: Docker Hub no longer serves minio/minio; mirror the image or use another S3-compatible store.
+  minio:
+    image: minio/minio:RELEASE.2024-09-13T20-26-02Z
+    profiles: [storage]
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-airj}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-airj-minio-change-me}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+  minio-init:
+    image: minio/mc:RELEASE.2024-09-16T17-43-14Z
+    profiles: [storage]
+    restart: "no"
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        until mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"; do sleep 2; done
+        for b in airj-media airj-rendered airj-backups; do mc mb --ignore-existing local/$$b; done
+        mc version enable local/airj-media
+        mc ilm rule add --expire-days 30 local/airj-backups || true
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-airj}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-airj-minio-change-me}
+    depends_on:
+      - minio
+
+  # ---------------------------------------------------------------- profile: ha (ENG-097)
+  # Hot standby playout: same script, own safe playlist, pushes standby.mp3/standby.aac. Icecast
+  # moves listeners of live.* onto it when the primary's source drops (icecast.xml.tmpl).
+  liquidsoap-standby:
+    image: savonet/liquidsoap:v2.2.4
+    profiles: [ha]
+    restart: unless-stopped
+    command: ["/etc/liquidsoap/station.liq"]
+    environment:
+      PLAYOUT_ROLE: standby
+      ICECAST_HOST: icecast
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD:-hackme}
+      SAFE_DIR: /data/safe
+      EMERGENCY_DIR: /data/jingles
+      AAC_ENABLED: ${AAC_ENABLED:-true}
+    volumes:
+      - ./liquidsoap/station.liq:/etc/liquidsoap/station.liq:ro
+      - ./data:/data:ro
+    depends_on:
+      icecast:
+        condition: service_healthy
+
+  # ---------------------------------------------------------------- profile: worker (ENG-003)
+  # Out-of-process segment rendering on Redis (Arq). Start with `--profile worker` AND set
+  # RENDER_MODE=queue on the orchestrator (inline rendering is the default and needs no worker).
+  # Scale with `--scale worker=2`. Renders land in the shared ./data (or in S3 with STORAGE_BACKEND=s3).
+  worker:
+    build: ./orchestrator
+    profiles: [worker]
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - python -c 'import arq' 2>/dev/null || pip install -q --no-cache-dir 'arq>=0.26' 'boto3>=1.34'; exec python worker.py
+    environment:
+      <<: [*station-env, *ai-env]
+      RENDER_QUEUE: ${RENDER_QUEUE:-airj:render}
+      RENDER_TIMEOUT_S: ${RENDER_TIMEOUT_S:-180}
+      RENDER_WORKER_JOBS: ${RENDER_WORKER_JOBS:-2}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_BUCKET: ${S3_BUCKET:-airj-media}
+      S3_BUCKET_RENDERED: ${S3_BUCKET_RENDERED:-airj-rendered}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./data:/data
+      - ./content:/content:ro
+    depends_on:
+      redis:
+        condition: service_started
+
+volumes:
+  hls: {}
+  pgdata: {}
+  walarchive: {}
+  redisdata: {}
+  promdata: {}
+  grafanadata: {}
+  lokidata: {}
+  miniodata: {}

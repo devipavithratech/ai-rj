@@ -1,0 +1,16 @@
+# Politicians, parties and political organisations (ENG-052). Any mention routes the segment to the
+# neutral template. Keep ambiguous everyday words out of this list (e.g. "aap" = "you" in Hindi,
+# so only "Aam Aadmi Party" is listed). Matching rules as in blocklist.en.yaml; all languages share it.
+politicians: [Narendra Modi, Modi, Modi ji, Rahul Gandhi, Sonia Gandhi, Priyanka Gandhi, Amit Shah, Rajnath Singh,
+              Nirmala Sitharaman, Yogi Adityanath, Arvind Kejriwal, Mamata Banerjee, M. K. Stalin, MK Stalin,
+              Udhayanidhi Stalin, Edappadi Palaniswami, Edappadi K. Palaniswami, O. Panneerselvam, Annamalai,
+              Seeman, Jayalalithaa, Karunanidhi, Pinarayi Vijayan, Siddaramaiah, Chandrababu Naidu, Nitish Kumar,
+              Uddhav Thackeray, Sharad Pawar, Mayawati, Akhilesh Yadav, Donald Trump, Joe Biden, Kamala Harris,
+              Vladimir Putin, Xi Jinping,
+              மோடி, ஸ்டாலின், எடப்பாடி, அண்ணாமலை, சீமான், ஜெயலலிதா, கருணாநிதி,
+              मोदी, राहुल गांधी, सोनिया गांधी, अमित शाह, केजरीवाल, योगी आदित्यनाथ]
+parties: [BJP, Bharatiya Janata Party, Indian National Congress, Congress party, DMK, AIADMK, ADMK, Aam Aadmi Party,
+          Trinamool, TMC, Shiv Sena, CPI(M), CPM, Communist Party, PMK, Naam Tamilar Katchi, NTK,
+          Tamilaga Vettri Kazhagam, TVK, Bahujan Samaj Party, BSP, Samajwadi Party, RSS, NDA, UPA, INDIA bloc,
+          திமுக, அதிமுக, பாஜக, காங்கிரஸ், பாமக, நாம் தமிழர், தவெக,
+          भाजपा, कांग्रेस, आम आदमी पार्टी, समाजवादी पार्टी]

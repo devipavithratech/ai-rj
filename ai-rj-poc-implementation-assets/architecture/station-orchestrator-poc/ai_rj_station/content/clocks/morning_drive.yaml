@@ -1,0 +1,22 @@
+# Weekday morning drive: more talk, time/weather often, higher energy (A-heavy). News at :00 and :30
+# comes from the hard-timed slot in schedule.yaml, not from this cycle.
+id: morning_drive
+name: Morning drive
+slots:
+  - {kind: station_id}
+  - {kind: weather_time, when: {weather_available: true}}
+  - {kind: link, category: A}
+  - {kind: plain, category: A}
+  - {kind: promo, id: house_app}
+  - {kind: link, category: B}
+  - {kind: dedication, when: {has_dedication: true}}
+  - {kind: plain, category: A}
+  - {kind: trivia}
+  - {kind: jingle}
+  - {kind: weather_time, when: {weather_available: true, minute_between: [25, 40]}}
+  - {kind: link, category: A}
+  - {kind: plain, category: B}
+  - {kind: back_announce}
+  - {kind: plain, category: A}
+  - {kind: promo, id: house_requests}
+  - {kind: link, category: C}

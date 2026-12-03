@@ -1,0 +1,42 @@
+# Runs orchestrator/probe.py against the stream every 5 minutes (ENG-065) and pushes the result
+# to a Pushgateway (PUSHGATEWAY_URL; leave empty to rely on Job failure alerts from
+# kube-state-metrics instead). The wrapper (ops/probe/probe_push.py) is mounted from the
+# generated ai-rj-scripts ConfigMap. From inside the cluster this catches Icecast/playout death;
+# for a true outside-in check run the same wrapper from another region/provider too
+# (docs/runbooks/on-call.md).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ai-rj-stream-probe
+  namespace: ai-rj
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 240
+      template:
+        metadata:
+          labels: {app: ai-rj-probe}
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: probe
+              image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-orchestrator:latest
+              command: ["python3", "/scripts/probe_push.py",
+                        "http://icecast.ai-rj.svc.cluster.local:8000/live.mp3", "30"]
+              env:
+                - {name: PROBE_SCRIPT, value: /app/probe.py}
+                - {name: PROBE_INSTANCE, value: k8s-in-cluster}
+                - {name: PUSHGATEWAY_URL, value: "http://pushgateway.monitoring.svc.cluster.local:9091"}
+              volumeMounts:
+                - {name: scripts, mountPath: /scripts}
+              resources:
+                requests: {cpu: "50m", memory: "64Mi"}
+                limits: {cpu: "500m", memory: "256Mi"}
+          volumes:
+            - name: scripts
+              configMap: {name: ai-rj-scripts}

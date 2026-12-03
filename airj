@@ -1,0 +1,526 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Arffy AI-RJ Unified Product Automation Script
+# Usage: ./airj <command> [service[,service...]] [options]
+# ==============================================================================
+set -euo pipefail
+
+SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPTS_DIR="$SOURCE_DIR/scripts"
+RUN_DIR="$SCRIPTS_DIR/.run"
+PID_DIR="$RUN_DIR/pids"
+LOG_DIR="$RUN_DIR/logs"
+
+# Ensure run directories exist
+mkdir -p "$PID_DIR" "$LOG_DIR"
+
+# Source shared library if available
+if [ -f "$SCRIPTS_DIR/_airj_lib.sh" ]; then
+  # shellcheck source=/dev/null
+  source "$SCRIPTS_DIR/_airj_lib.sh"
+else
+  format_duration() { printf "%02d:%02d\n" "$((${1:-0} / 60))" "$((${1:-0} % 60))"; }
+fi
+
+# ── 1. UNIFORM STATUS REPORT WRAPPER ──────────────────────────────────────────
+if [ -z "${AIRJ_STATUS_WRAP:-}" ]; then
+  _airj_started="$(date)"
+  _airj_start_s=$SECONDS
+  _airj_cmd="$*"
+  [ -n "$_airj_cmd" ] || _airj_cmd="help"
+
+  if AIRJ_STATUS_WRAP=1 "$0" "$@"; then _airj_rc=0; else _airj_rc=$?; fi
+  _airj_ended="$(date)"
+  _airj_status="SUCCESS"
+  [ "$_airj_rc" -eq 0 ] || _airj_status="FAILED"
+
+  echo ""
+  echo "=========================================="
+  echo "         AI-RJ COMMAND STATUS REPORT"
+  echo "=========================================="
+  echo " Command:   ./airj $_airj_cmd"
+  echo " Status:    $_airj_status"
+  echo " Exit code: $_airj_rc"
+  echo " Started:   $_airj_started"
+  echo " Finished:  $_airj_ended"
+  echo " Duration:  $(format_duration $((SECONDS - _airj_start_s)))"
+  echo "=========================================="
+  exit "$_airj_rc"
+fi
+
+# ── 2. RESOLVE STATION DIRECTORY ──────────────────────────────────────────────
+if [ -f "$SOURCE_DIR/docker-compose.yml" ]; then
+  STATION_DIR="$SOURCE_DIR"
+elif [ -d "$SOURCE_DIR/ai-rj-poc-implementation-assets/architecture/station-orchestrator-poc/ai_rj_station" ]; then
+  STATION_DIR="$SOURCE_DIR/ai-rj-poc-implementation-assets/architecture/station-orchestrator-poc/ai_rj_station"
+elif [ -d "$SOURCE_DIR/../ai_rj_station" ]; then
+  STATION_DIR="$SOURCE_DIR/../ai_rj_station"
+else
+  STATION_DIR="$SOURCE_DIR"
+fi
+
+# Repeatable image builds (ENG-140): with Docker's containerd image store, the default provenance
+# attestation carries a build timestamp, so every `compose up --build` produced a new image ID even
+# when nothing changed, and Compose then recreated icecast/api/orchestrator/web (dropping listeners).
+export BUILDX_NO_DEFAULT_ATTESTATIONS="${BUILDX_NO_DEFAULT_ATTESTATIONS:-1}"
+
+# ── 3. ENVIRONMENT INITIALIZATION ─────────────────────────────────────────────
+load_env_safe() {
+  local env_file="$1"
+  [ -f "$env_file" ] || return 0
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line#"${line%%[![:space:]]*}"}" # trim leading
+    line="${line%"${line##*[![:space:]]}"}" # trim trailing
+    [[ -z "$line" || "$line" =~ ^# ]] && continue
+    if [[ "$line" =~ ^([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
+      local key="${BASH_REMATCH[1]}"
+      local val="${BASH_REMATCH[2]}"
+      if [[ "$val" =~ ^\"(.*)\" ]] || [[ "$val" =~ ^\'(.*)\' ]]; then
+        val="${BASH_REMATCH[1]}"
+      else
+        val="${val%%[[:space:]]#*}"
+        val="${val#"${val%%[![:space:]]*}"}"
+        val="${val%"${val##*[![:space:]]}"}"
+      fi
+      export "$key"="$val"
+    fi
+  done < "$env_file"
+}
+
+if [ -f "$SOURCE_DIR/configs/local.env" ]; then
+  load_env_safe "$SOURCE_DIR/configs/local.env"
+elif [ -f "$STATION_DIR/.env" ]; then
+  load_env_safe "$STATION_DIR/.env"
+elif [ -f "$SOURCE_DIR/.env" ]; then
+  load_env_safe "$SOURCE_DIR/.env"
+fi
+
+# Python Venv resolution
+VENV_PYTHON="python3"
+if [ -d "$SOURCE_DIR/venv" ]; then
+  VENV_PYTHON="$SOURCE_DIR/venv/bin/python"
+  [ -f "$SOURCE_DIR/venv/Scripts/python.exe" ] && VENV_PYTHON="$SOURCE_DIR/venv/Scripts/python.exe"
+elif [ -d "$STATION_DIR/venv" ]; then
+  VENV_PYTHON="$STATION_DIR/venv/bin/python"
+  [ -f "$STATION_DIR/venv/Scripts/python.exe" ] && VENV_PYTHON="$STATION_DIR/venv/Scripts/python.exe"
+elif command -v python3 &>/dev/null; then
+  VENV_PYTHON="python3"
+elif command -v python &>/dev/null; then
+  VENV_PYTHON="python"
+fi
+
+# ── 4. USAGE & HELP ───────────────────────────────────────────────────────────
+show_help() {
+  cat <<EOF
+Arffy AI-RJ Product Control CLI
+
+Usage: ./airj <command> [options]
+
+Commands:
+  clean             Remove Python __pycache__, build artifacts, test caches
+  clean-sweep       Nuclear clean: wipe venv, cache dirs, and temporary run state
+  clean-logs        Wipe all .run/logs/ and .run/pids/
+  build             Install dependencies, compile Cython/native extensions, build venv
+  start [SERVICE]   Start station in background via Docker Compose or standalone
+  run [SERVICE]     Run a service in the foreground (live development/debugging)
+  stop [SERVICE]    Stop running background service(s) / containers
+  restart [SERVICE] Restart service(s)
+  status            Show status, ports, and PID state of all services
+  test [MODULE]     Run Pytest unit, integration, and audio ducking test suites
+  deploy [TARGET]   Build Docker containers / trigger compose or k8s deployment
+  web [MODE]        React web app: dev (default, :3000 hot reload), build, preview
+  admin ACTION      Admin console accounts: create, list, roles, set-password, set-role,
+                    deactivate, activate, unlock, revoke-sessions (./airj admin --help)
+  help              Show this help
+
+Components:
+  orchestrator      Radio station orchestrator & playlist manager (:8000)
+  icecast           Icecast streaming server (:8000 /live.mp3)
+  liquidsoap        Liquidsoap audio mixer & telnet queue (:1234)
+  web-player        React web player + admin console (:3000 dev server)
+
+
+Examples:
+  ./airj clean
+  ./airj build
+  ./airj start
+  ./airj run orchestrator
+  ./airj test
+  ./airj web
+  ./airj admin create --email you@example.com --name "Your Name"
+  ./airj stop
+EOF
+}
+
+# ── 5. COMMAND DISPATCHER ─────────────────────────────────────────────────────
+CMD="${1:-help}"
+shift || true
+
+case "$CMD" in
+  clean)
+    echo ">> Cleaning AI-RJ build artifacts and cache..."
+    find "$SOURCE_DIR" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+    find "$SOURCE_DIR" -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
+    find "$SOURCE_DIR" -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null || true
+    find "$SOURCE_DIR" -type f -name "*.pyc" -delete 2>/dev/null || true
+    rm -rf "$SOURCE_DIR/build" "$SOURCE_DIR/dist" 2>/dev/null || true
+    if [ "$STATION_DIR" != "$SOURCE_DIR" ]; then
+      find "$STATION_DIR" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+      find "$STATION_DIR" -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
+      rm -rf "$STATION_DIR/out" 2>/dev/null || true
+    fi
+    echo "Clean complete."
+    ;;
+
+  clean-sweep)
+    echo ">> [WARNING] Performing deep nuclear clean..."
+    "$0" clean
+    "$0" clean-logs
+    rm -rf "$SOURCE_DIR/venv" "$SOURCE_DIR/.venv" 2>/dev/null || true
+    rm -rf "$STATION_DIR/venv" "$STATION_DIR/.venv" 2>/dev/null || true
+    echo "Clean-sweep complete. Re-run './airj build' to reinitialize environment."
+    ;;
+
+  clean-logs)
+    echo ">> Cleaning logs and pids under scripts/.run..."
+    rm -f "$PID_DIR"/*.pid 2>/dev/null || true
+    rm -f "$LOG_DIR"/*.log "$LOG_DIR"/*.err.log 2>/dev/null || true
+    echo "Logs wiped."
+    ;;
+
+  build)
+    echo ">> Building AI-RJ environment and dependencies..."
+    if [ ! -d "$SOURCE_DIR/venv" ] && [ ! -d "$SOURCE_DIR/.venv" ] && [ ! -d "$STATION_DIR/venv" ]; then
+      echo "Creating Python virtual environment in $SOURCE_DIR/venv..."
+      "$VENV_PYTHON" -m venv "$SOURCE_DIR/venv"
+      VENV_PYTHON="$SOURCE_DIR/venv/bin/python"
+      [ -f "$SOURCE_DIR/venv/Scripts/python.exe" ] && VENV_PYTHON="$SOURCE_DIR/venv/Scripts/python.exe"
+    fi
+
+    echo "Upgrading pip..."
+    "$VENV_PYTHON" -m pip install --upgrade pip
+
+    REQ_FILE=""
+    if [ -f "$STATION_DIR/orchestrator/requirements.txt" ]; then
+      REQ_FILE="$STATION_DIR/orchestrator/requirements.txt"
+    elif [ -f "$SOURCE_DIR/requirements.txt" ]; then
+      REQ_FILE="$SOURCE_DIR/requirements.txt"
+    fi
+
+    if [ -n "$REQ_FILE" ]; then
+      echo "Installing requirements from $REQ_FILE..."
+      "$VENV_PYTHON" -m pip install -r "$REQ_FILE"
+    fi
+
+    echo "Verifying demo library..."
+    if [ -f "$STATION_DIR/scripts/make_demo_library.py" ]; then
+      (cd "$STATION_DIR" && "$VENV_PYTHON" scripts/make_demo_library.py) || true
+    fi
+
+    echo "Build succeeded."
+    ;;
+
+  start)
+    TARGET="${1:-all}"
+    echo ">> Starting AI-RJ service(s): $TARGET..."
+
+    if command -v docker &>/dev/null && [ -f "$STATION_DIR/docker-compose.yml" ]; then
+      if docker info &>/dev/null; then
+        echo "Docker daemon active. Launching station stack with Docker Compose..."
+        # A stack from another compose project (e.g. an old "ai_rj_station" run) holding the station's
+        # published ports makes `up` fail half-way with "port is already allocated": say so up front.
+        CONFLICTS=""
+        for port in 8000 8080 "${WEB_PORT:-80}"; do
+          CONFLICTS="$CONFLICTS$(docker ps --filter "publish=$port" --format '{{.Label "com.docker.compose.project"}} {{.Names}} :'"$port" | grep -v '^ai-rj ' || true)"$'
+'
+        done
+        CONFLICTS="$(printf '%s' "$CONFLICTS" | sed '/^$/d' | sort -u)"
+        if [ -n "$CONFLICTS" ]; then
+          echo ""
+          echo ">> [ERROR] Station ports are held by containers outside the 'ai-rj' compose project:"
+          printf '%s
+' "$CONFLICTS" | sed 's/^/     /'
+          for proj in $(printf '%s
+' "$CONFLICTS" | awk '$1 != "" {print $1}' | sort -u); do
+            echo ">> Stop that stack, then re-run ./airj start:"
+            echo ">>   docker compose -p $proj down"
+          done
+          exit 1
+        fi
+        # Host ports held by non-Docker processes (e.g. a local Java/Node service on 9090 or 3000) make
+        # `up` fail half-way with "ports are not available" (on Windows: "access forbidden"). The docker
+        # check above can't see those, so probe the sockets. Monitoring ports are remappable via env, so
+        # move them to the next free port; core ports are not, so stop with a clear message.
+        port_in_use() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+        port_is_ours() { [ -n "$(docker ps -q --filter "publish=$1" --filter "label=com.docker.compose.project=ai-rj" 2>/dev/null)" ]; }
+        for spec in PROMETHEUS_PORT:9090 GRAFANA_PORT:3000 ALERTMANAGER_PORT:9093; do
+          var="${spec%%:*}"
+          want="${!var:-${spec##*:}}"
+          if port_in_use "$want" && ! port_is_ours "$want"; then
+            alt=$((want + 1))
+            while port_in_use "$alt" && ! port_is_ours "$alt"; do alt=$((alt + 1)); done
+            echo ">> [NOTICE] Host port $want is used by another process; using $var=$alt instead."
+            export "$var=$alt"
+          fi
+        done
+        for port in 8000 "${WEB_PORT:-80}"; do
+          if port_in_use "$port" && ! port_is_ours "$port"; then
+            echo ">> [ERROR] Host port $port is held by a process outside Docker. Free it and re-run ./airj start."
+            echo ">>   Find it: netstat -ano | findstr :$port   (Linux/macOS: lsof -i :$port)"
+            exit 1
+          fi
+        done
+        (cd "$STATION_DIR" && docker compose up -d --build)
+        echo "Station stack running in Docker background."
+        echo ">> Direct stream: http://localhost:8000/live.mp3"
+        echo ">> Web Player:    http://localhost/ (nginx, React build)  |  dev: ./airj web -> http://localhost:3000/"
+        echo ">> Prometheus:    http://localhost:${PROMETHEUS_PORT:-9090}/  |  Grafana: http://localhost:${GRAFANA_PORT:-3000}/"
+      else
+        echo ""
+        echo ">> [WARNING] Docker is installed, but Docker Desktop engine is not running!"
+        echo ">> (Docker daemon check failed: unable to connect to Docker API engine)"
+        echo ""
+        DOCKER_EXE="/c/Program Files/Docker/Docker/Docker Desktop.exe"
+        OS_NAME="$(uname -s 2>/dev/null)"
+        if [ "$OS_NAME" = "Linux" ]; then
+          if docker info 2>&1 | grep -qi "permission denied"; then
+            echo ">> Your user cannot reach the Docker socket. Add it to the docker group, then log out and in:"
+            echo ">>   sudo usermod -aG docker \$USER"
+          else
+            echo ">> Start the Docker engine (Docker Desktop for Linux users: open Docker Desktop):"
+            echo ">>   sudo systemctl start docker"
+          fi
+          echo ">> then re-run:"
+          echo ">>   ./airj start"
+          echo ""
+          echo ">> To run offline without Docker:"
+          echo ">>   ./airj run orchestrator"
+        elif [ "$OS_NAME" = "Darwin" ]; then
+          echo ">> Launching Docker Desktop in the background..."
+          open -a Docker 2>/dev/null || echo ">> Could not open Docker Desktop; start it from Applications."
+          echo ">> Wait until the whale icon in the menu bar says 'Docker Desktop is running', then re-run:"
+          echo ">>   ./airj start"
+          echo ""
+          echo ">> To run offline without Docker:"
+          echo ">>   ./airj run orchestrator"
+        elif [ -f "$DOCKER_EXE" ]; then
+          echo ">> Launching Docker Desktop in the background..."
+          "$DOCKER_EXE" &>/dev/null &
+          echo ">> Docker Desktop has been triggered. Please wait 20-30 seconds for the"
+          echo ">> engine to finish starting, then re-run:"
+          echo ">>   ./airj start"
+          echo ""
+          echo ">> To run the station offline without Docker in the meantime:"
+          echo ">>   ./airj test"
+          echo ">>   ./airj run orchestrator"
+        else
+          echo ">> Please start Docker Desktop from your Start Menu, wait until it says 'Engine running',"
+          echo ">> then re-run:"
+          echo ">>   ./airj start"
+          echo ""
+          echo ">> To run offline without Docker:"
+          echo ">>   ./airj run orchestrator"
+        fi
+        exit 1
+      fi
+    else
+      echo "Docker not detected. Launching native Python orchestrator..."
+      PID_FILE="$PID_DIR/orchestrator.pid"
+      LOG_FILE="$LOG_DIR/orchestrator.log"
+      ERR_FILE="$LOG_DIR/orchestrator.err.log"
+
+      if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+        echo "Orchestrator already running with PID $(cat "$PID_FILE")."
+      else
+        nohup "$VENV_PYTHON" "$STATION_DIR/orchestrator/station.py" > "$LOG_FILE" 2> "$ERR_FILE" &
+        echo $! > "$PID_FILE"
+        echo "Orchestrator started in background with PID $! (Log: $LOG_FILE)"
+      fi
+    fi
+    ;;
+
+  run)
+    TARGET="${1:-orchestrator}"
+    echo ">> Running AI-RJ $TARGET in foreground..."
+    if [ "$TARGET" = "web" ]; then
+      shift || true
+      exec "$0" web "$@"
+    else
+      (cd "$STATION_DIR" && exec "$VENV_PYTHON" -m orchestrator.station "$@")
+    fi
+    ;;
+
+  stop)
+    TARGET="${1:-all}"
+    echo ">> Stopping AI-RJ services..."
+    if command -v docker &>/dev/null && [ -f "$STATION_DIR/docker-compose.yml" ]; then
+      echo "Stopping Docker Compose containers..."
+      (cd "$STATION_DIR" && docker compose down) || true
+    fi
+
+    for pid_file in "$PID_DIR"/*.pid; do
+      [ -f "$pid_file" ] || continue
+      PID="$(cat "$pid_file")"
+      SVC="$(basename "$pid_file" .pid)"
+      if kill -0 "$PID" 2>/dev/null; then
+        echo "Stopping background process $SVC (PID $PID)..."
+        kill "$PID" || kill -9 "$PID"
+      fi
+      rm -f "$pid_file"
+    done
+    echo "All services stopped."
+    ;;
+
+  status)
+    echo "=========================================================="
+    echo " AI-RJ SERVICE STATUS"
+    echo "=========================================================="
+    printf "%-20s %-10s %-12s %-10s\n" "SERVICE" "PORT" "STATUS" "PID"
+    printf "%-20s %-10s %-12s %-10s\n" "-------" "----" "------" "---"
+
+    # Check Docker Compose status if present
+    if command -v docker &>/dev/null && [ -f "$STATION_DIR/docker-compose.yml" ]; then
+      (cd "$STATION_DIR" && docker compose ps) 2>/dev/null || true
+    fi
+
+    # Check background process tracking
+    for svc in orchestrator web-player; do
+      PID_FILE="$PID_DIR/$svc.pid"
+      if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+        printf "%-20s %-10s %-12s %-10s\n" "$svc" "active" "RUNNING" "$(cat "$PID_FILE")"
+      fi
+    done
+
+    # Probe live status file if exists
+    if [ -f "$STATION_DIR/data/status.json" ]; then
+      echo ""
+      echo "--- Station Playout Status (data/status.json) ---"
+      cat "$STATION_DIR/data/status.json"
+      echo ""
+    fi
+    echo "=========================================================="
+    ;;
+
+  restart)
+    echo ">> Restarting AI-RJ..."
+    "$0" stop "$@"
+    sleep 2
+    "$0" start "$@"
+    ;;
+
+  test)
+    echo ">> Running AI-RJ automated test suites..."
+    (cd "$STATION_DIR" && "$VENV_PYTHON" -m pytest tests/ -v "$@")
+    ;;
+
+  deploy)
+    TARGET="${1:-compose}"
+    echo ">> Running deployment tasks for target: $TARGET..."
+    if [ "$TARGET" = "k8s" ] || [ "$TARGET" = "kubernetes" ]; then
+      if command -v kubectl &>/dev/null && [ -d "$STATION_DIR/k8s" ]; then
+        echo "Applying Kubernetes manifests via kustomize..."
+        kubectl apply -k "$STATION_DIR/k8s"
+      else
+        echo "kubectl or k8s manifests not found."
+      fi
+    elif command -v docker &>/dev/null && [ -f "$STATION_DIR/docker-compose.yml" ]; then
+      echo "Building and launching production Docker Compose stack..."
+      (cd "$STATION_DIR" && docker compose up -d --build)
+    else
+      echo "Docker or docker-compose.yml not detected. Manual deployment required."
+    fi
+    ;;
+
+  web)
+    # React (Vite) web app: player at /, admin console at /admin.html.
+    #   ./airj web [dev]   dev server with hot reload on :3000, proxies /api + /ws to the API (:8080)
+    #                      and /live.mp3 to Icecast (:8000); override with AIRJ_API_URL / AIRJ_ICECAST_URL
+    #   ./airj web build   production build into web/dist (what the nginx image serves)
+    #   ./airj web preview serve the production build on :3000 with the same proxy
+    MODE="${1:-dev}"
+    WEB_DIR="$STATION_DIR/web"
+    if [ ! -f "$WEB_DIR/package.json" ] && [ -f "$SOURCE_DIR/web/package.json" ]; then
+      WEB_DIR="$SOURCE_DIR/web"
+    fi
+    if ! command -v npm &>/dev/null; then
+      echo "Error: Node.js (>= 20) and npm are required for the React web app: https://nodejs.org/"
+      exit 1
+    fi
+    if [ ! -d "$WEB_DIR/node_modules" ]; then
+      echo ">> Installing web dependencies (first run)..."
+      if [ -f "$WEB_DIR/package-lock.json" ]; then (cd "$WEB_DIR" && npm ci --no-audit --no-fund)
+      else (cd "$WEB_DIR" && npm install --no-audit --no-fund); fi
+    fi
+    WEB_PORT="${AIRJ_WEB_PORT:-3000}"
+    if [ "$MODE" != "build" ] && (exec 3<>"/dev/tcp/127.0.0.1/$WEB_PORT") 2>/dev/null; then
+      echo "Error: port $WEB_PORT is already in use (another dev server, or Grafana from the compose 'ops' profile)."
+      echo "       Stop that process, or pick another port:  AIRJ_WEB_PORT=3001 ./airj web $MODE"
+      exit 1
+    fi
+    case "$MODE" in
+      dev)
+        echo ">> Launching Web Player (React dev server) on http://localhost:$WEB_PORT/  (admin: /admin.html)"
+        cd "$WEB_DIR" && exec npm run dev ;;
+      build)
+        echo ">> Building React web app into $WEB_DIR/dist..."
+        cd "$WEB_DIR" && exec npm run build ;;
+      preview)
+        (cd "$WEB_DIR" && npm run build)
+        echo ">> Serving production build on http://localhost:$WEB_PORT/  (admin: /admin.html)"
+        cd "$WEB_DIR" && exec npm run preview ;;
+      *)
+        echo "Error: unknown web mode '$MODE' (use dev, build or preview)"; exit 1 ;;
+    esac
+    ;;
+
+  admin)
+    # Admin console accounts (AIRJ-147). Runs api/manage_users.py inside the API container when the
+    # Docker stack is up (the station's PostgreSQL), otherwise locally (DATABASE_URL, else SQLite in DATA_DIR).
+    #   ./airj admin create --email you@example.com --name "Your Name" [--role super_admin|program_manager|operator|viewer]
+    #   ./airj admin list | roles
+    #   ./airj admin set-password --email you@example.com      (also unlocks; forces a change at next sign-in)
+    #   ./airj admin set-role --email you@example.com --role operator
+    #   ./airj admin deactivate|activate|unlock|revoke-sessions --email you@example.com
+    [ $# -gt 0 ] || set -- --help
+    # Passwords are asked here (hidden) and passed on stdin, so they never reach shell history or `ps`,
+    # and this also works where `docker compose exec` has no TTY (Git Bash / mintty on Windows).
+    NEEDS_PW=""
+    case "$1" in create|set-password) NEEDS_PW=1 ;; esac
+    for a in "$@"; do case "$a" in --password-stdin|-h|--help) NEEDS_PW="" ;; esac; done
+    ADMIN_PW=""
+    # Feeds the CLI's stdin: the password typed here, else this script's own stdin (so
+    # `printf '%s\n' "$PW" | ./airj admin create ... --password-stdin` also works in scripts).
+    admin_stdin() { if [ -n "$NEEDS_PW" ]; then printf '%s\n' "$ADMIN_PW" | "$@"; else "$@"; fi; }
+    if [ -n "$NEEDS_PW" ]; then
+      read -rsp "New password for the account: " ADMIN_PW; echo
+      read -rsp "Repeat password: " ADMIN_PW2; echo
+      if [ "$ADMIN_PW" != "$ADMIN_PW2" ]; then echo "Error: passwords do not match"; exit 1; fi
+      if [ -z "$ADMIN_PW" ]; then echo "Error: empty password"; exit 1; fi
+      set -- "$@" --password-stdin
+    fi
+    API_UP=""
+    if command -v docker &>/dev/null && [ -f "$STATION_DIR/docker-compose.yml" ] && docker info &>/dev/null; then
+      API_UP="$(cd "$STATION_DIR" && docker compose ps --status running -q api 2>/dev/null || true)"
+    fi
+    if [ -n "$API_UP" ]; then
+      echo ">> Admin accounts: using the running API container (station database)"
+      (cd "$STATION_DIR" && admin_stdin docker compose exec -T api python manage_users.py "$@")
+    else
+      export DATA_DIR="${DATA_DIR:-$STATION_DIR/data}"
+      export CONTENT_DIR="${CONTENT_DIR:-$STATION_DIR/content}"
+      mkdir -p "$DATA_DIR"
+      echo ">> Admin accounts: API container not running, using the local database (DATA_DIR=$DATA_DIR)"
+      (cd "$STATION_DIR/api" && admin_stdin "$VENV_PYTHON" manage_users.py "$@")
+    fi
+    ;;
+
+  help|--help|-h)
+    show_help
+    ;;
+
+  *)
+    echo "Error: Unknown command '$CMD'"
+    show_help
+    exit 1
+    ;;
+esac

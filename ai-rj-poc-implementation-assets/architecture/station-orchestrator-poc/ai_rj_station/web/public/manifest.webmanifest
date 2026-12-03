@@ -1,0 +1,13 @@
+{
+  "name": "AI-RJ Radio",
+  "short_name": "AI-RJ",
+  "description": "Live AI-hosted radio.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1216",
+  "theme_color": "#0b5cad",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

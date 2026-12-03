@@ -1,0 +1,51 @@
+# Optional WAF front (ENG-100): ModSecurity v3 + OWASP Core Rule Set 4 (official
+# owasp/modsecurity-crs nginx image) in front of the `web` edge. Traffic:
+#   client -> waf (:80, CRS anomaly scoring, blocks) -> web (nginx: rate limits, caps, headers) -> api / icecast
+# web keeps doing per-IP rate limiting; it trusts X-Forwarded-For from the WAF (NGINX_TRUSTED_PROXY
+# below), so the limits still apply to the real client IP.
+#
+# Run:   docker compose -f docker-compose.yml -f ops/compose/docker-compose.waf.yml up -d
+# Tune:  WAF_RULE_ENGINE=DetectionOnly  (log only; start here for a week, read the audit log, then On)
+#        WAF_PARANOIA=1..4 (default 1), WAF_ANOMALY_INBOUND (default 5 = block on one critical match)
+# Logs:  docker compose logs waf   (ModSecurity audit log is JSON on stdout)
+# Smoke: CHECKS=waf bash ops/check_configs.sh   (SQLi/XSS probes get 403, normal requests 200)
+# Exclusions for this app: ops/waf/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+#
+# Managed alternative for public launch: Cloudflare / AWS WAF with the same rule intent; then drop
+# this overlay and point NGINX_TRUSTED_PROXY at the CDN ranges.
+# Paths are relative to the project dir (<POC>), like the secrets overlay.
+# Needs docker compose >= 2.24 (`!reset` removes web's public port so nothing bypasses the WAF).
+services:
+  waf:
+    image: owasp/modsecurity-crs:4.25.2-nginx-alpine-202610051210-lts   # CRS 4.25 LTS, pinned build
+    restart: unless-stopped
+    environment:
+      BACKEND: http://web:80
+      PORT: "8080"
+      SERVER_NAME: _
+      MODSEC_RULE_ENGINE: ${WAF_RULE_ENGINE:-On}
+      PARANOIA: ${WAF_PARANOIA:-1}
+      BLOCKING_PARANOIA: ${WAF_PARANOIA:-1}
+      ANOMALY_INBOUND: ${WAF_ANOMALY_INBOUND:-5}
+      ANOMALY_OUTBOUND: ${WAF_ANOMALY_OUTBOUND:-4}
+      ALLOWED_METHODS: GET HEAD POST PUT PATCH DELETE OPTIONS
+      MODSEC_REQ_BODY_LIMIT: "3145728"          # voice notes are <= 2.5 MB (nginx caps them first)
+      MODSEC_REQ_BODY_NOFILES_LIMIT: "131072"
+      MODSEC_RESP_BODY_ACCESS: "Off"            # streams never end; CRS outbound rules are not worth the buffering
+      MODSEC_AUDIT_LOG_FORMAT: JSON
+      MODSEC_AUDIT_LOG: /dev/stdout
+      PROXY_TIMEOUT: "3600s"                    # long-lived /live.mp3 and SSE connections
+      REAL_IP_HEADER: X-Forwarded-For
+      SET_REAL_IP_FROM: ${WAF_TRUSTED_PROXY:-127.0.0.1/32}   # a load balancer in front of the WAF, if any
+    volumes:
+      - ./ops/waf/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+    ports:
+      - "${WAF_PORT:-80}:8080"
+    depends_on:
+      - web
+
+  web:
+    ports: !reset []                            # only reachable through the WAF
+    environment:
+      # Trust X-Forwarded-For from the WAF container (compose default bridge networks live in 172.16/12).
+      NGINX_TRUSTED_PROXY: ${WAF_DOCKER_CIDR:-172.16.0.0/12}

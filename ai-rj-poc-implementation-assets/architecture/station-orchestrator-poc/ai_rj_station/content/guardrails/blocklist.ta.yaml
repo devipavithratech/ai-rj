@@ -1,0 +1,8 @@
+# Tamil blocklist: Tamil script and common Latin transliterations (Tanglish). Same rules as blocklist.en.yaml.
+language: ta
+categories:
+  profanity: [புண்டை, புண்ட, தேவடியா*, தேவிடியா*, ஓத்த, ஓம்மால*, சுன்னி, கூதி, பொட்டை,
+              punda, pundai, pundamavane, thevidiya*, thevdiya*, otha, ommala*, oombu, oombhu, sunni, koothi,
+              kena koothi, baadu, poolu]
+  politics: [தேர்தல், ஓட்டு போடுங்க*, முதலமைச்சர், பிரதமர், thaerthal, therthal, ottu podunga, mudhalamaichar]
+  advice: [மருந்து சாப்பிடுங்க*, guaranteed laabam]

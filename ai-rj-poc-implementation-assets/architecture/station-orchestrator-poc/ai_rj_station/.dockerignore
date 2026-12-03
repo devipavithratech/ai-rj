@@ -1,0 +1,16 @@
+# Build context of the api and web images (context: . in docker-compose.yml). They copy only
+# orchestrator/, realtime/, api/, content/ and web/; everything below stays out of the context so
+# local runs (bytecode, renders, npm builds) do not change the image, and secrets never enter it.
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.env
+**/*.db
+data/
+docs/
+sample_output/
+tests/
+venv/
+web/node_modules/
+web/dist/
+orchestrator/rag_index/

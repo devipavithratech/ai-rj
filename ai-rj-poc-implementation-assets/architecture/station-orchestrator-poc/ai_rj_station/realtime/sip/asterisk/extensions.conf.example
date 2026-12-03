@@ -1,0 +1,12 @@
+; TEMPLATE (ENG-086) - dialplan: every call to the station's call-in number is bridged to LiveKit,
+; where the ai-rj-caller agent answers (consent first, then the conversation). Not deployed here.
+
+[from-provider]
+exten => _X.,1,NoOp(Station call-in from ${CALLERID(num)})
+ same => n,Set(CALLERID(name)=caller)          ; do not forward caller names (privacy, ENG-113)
+ same => n,Answer()
+ same => n,Dial(PJSIP/+91XXXXXXXXXX@livekit,60)
+ same => n,Hangup()
+
+[from-livekit]
+exten => _X.,1,Hangup()                        ; no outbound dialling from the agent

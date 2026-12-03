@@ -1,0 +1,8 @@
+# Hindi blocklist: Devanagari and common Latin transliterations (Hinglish). Same rules as blocklist.en.yaml.
+language: hi
+categories:
+  profanity: [चूतिया, चुतिया, मादरचोद, बहनचोद, भेनचोद, भोसडी*, भोसड़ी*, रंडी, लंड, गांडू, गांड, हरामी, हरामज़ादा,
+              chutiya*, chootiya*, madarchod*, maderchod*, behenchod*, bhenchod*, benchod*, bhosdi*, bhosadi*,
+              randi*, lund, gaandu*, gandu, haramzada*, harami, bsdk, mc bc, kamina, kamine]
+  politics: [चुनाव, वोट दो, वोट दें, प्रधानमंत्री, मुख्यमंत्री, chunav, vote do, pradhan mantri, mukhya mantri]
+  advice: [पक्का इलाज, guaranteed paisa]

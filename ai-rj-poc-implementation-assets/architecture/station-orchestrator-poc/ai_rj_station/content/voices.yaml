@@ -1,0 +1,92 @@
+# Voice profiles (ENG-031/032/033, ENG-102). A program picks one by id.
+# provider: edge | azure | piper | elevenlabs | sarvam | espeak. `fallback` is tried in order if the provider fails.
+# Custom/cloned voices: custom: true AND a consent_id that exists in consent.yaml (ENG-112) — otherwise
+# the registry refuses the profile and uses station.default_voice instead.
+voices:
+  nila_en:
+    provider: edge
+    gender: female
+    voice: en-IN-NeerjaNeural
+    language: en-IN
+    rate: 1.0
+    pitch_st: 0.0
+    fallback: [azure, piper, espeak]
+    lexicon: default
+  nila_ta:
+    provider: edge
+    gender: female
+    voice: ta-IN-PallaviNeural
+    language: ta-IN
+    rate: 0.97
+    fallback: [azure, espeak]
+    lexicon: ta     # Tamil names + abbreviations (content/lexicon/ta.yaml)
+  arjun_ta:
+    provider: edge
+    gender: male
+    voice: ta-IN-ValluvarNeural
+    language: ta-IN
+    rate: 0.95
+    pitch_st: -1.0
+    fallback: [azure, espeak]
+    lexicon: ta     # Tamil names + abbreviations (content/lexicon/ta.yaml)
+  arjun_en:
+    provider: edge
+    gender: male
+    voice: en-IN-PrabhatNeural
+    language: en-IN
+    rate: 0.96
+    fallback: [azure, piper, espeak]
+    lexicon: default
+  # Premium Tamil voices (AIRJ-132): Sarvam AI Bulbul. Used only when SARVAM_API_KEY is set; otherwise these fall
+  # back to the Edge Tamil voices. Speakers are model-specific (bulbul:v3: ishita / shubh; bulbul:v4-flash: e.g.
+  # gokul_ta_narration) - a speaker the model does not have returns an error and the fallback speaks instead.
+  nila_ta_sarvam:
+    provider: sarvam
+    gender: female
+    voice: ishita
+    language: ta-IN
+    rate: 0.97
+    fallback: [edge, espeak]
+    lexicon: ta
+  arjun_ta_sarvam:
+    provider: sarvam
+    gender: male
+    voice: shubh
+    language: ta-IN
+    rate: 0.95
+    pitch_st: -1.0
+    fallback: [edge, espeak]
+    lexicon: ta
+  offline:
+    provider: piper            # self-hosted option (ENG-104); needs PIPER_MODEL
+    voice: en_US-lessac-medium
+    language: en-US
+    fallback: [espeak]
+  # Example of a signature voice. Stays disabled until a consent record exists.
+  signature_nila:
+    provider: elevenlabs
+    voice: REPLACE_WITH_VOICE_ID
+    language: ta-IN
+    custom: true
+    consent_id: null
+    fallback: [edge]
+
+# Voice tiers (ENG-105 cost lever). A tier is a set of overrides applied to the program's voice by the
+# TTS router: `premium` = the program voice unchanged (expressive voice for personality links and
+# shows); `economy` = a cheaper engine for short utility reads. Moving to another provider without a
+# `voice` uses that engine's stock voice for the program voice's language.
+tiers:
+  premium: {}
+  economy: {provider: edge, fallback: [piper, espeak]}
+# segment kind -> tier (`default` covers every kind not listed: link, break, show, back_announce, ...)
+tier_by_kind:
+  default: premium
+  station_id: economy
+  disclosure: economy
+  promo: economy
+  urgent: economy
+  news: economy
+  weather_time: economy
+# program id -> tier for every kind, or {kind: tier}; overrides tier_by_kind. Example:
+#   talk_hour: premium
+tier_by_program: {}

@@ -1,0 +1,1854 @@
+{
+  "mode": "render",
+  "air_hours": 1.0,
+  "llm": "template",
+  "tts": "edge",
+  "clock_scale": 1.0,
+  "target_buffer_s": 600.0,
+  "min_buffer_s": 60.0,
+  "started_air_at": "2026-01-05T06:00:00",
+  "real_seconds": 520.4,
+  "prefill_real_seconds": 99.0,
+  "ticks": 354,
+  "tick_errors": 0,
+  "station_errors": 2,
+  "template_fallbacks": 52,
+  "station_qa_gate_failures": 0,
+  "rendered_by_kind": {
+    "station_id": 12,
+    "weather_time": 14,
+    "link": 47,
+    "trivia": 11,
+    "back_announce": 10
+  },
+  "items_pushed": 213,
+  "items_aired": 182,
+  "air_time_s": 3600.0,
+  "aired_audio_s": 3584.9,
+  "items_by_kind": {
+    "station_id": {
+      "n": 12,
+      "seconds": 90.2
+    },
+    "weather_time": {
+      "n": 14,
+      "seconds": 343.0
+    },
+    "plain": {
+      "n": 84,
+      "seconds": 1982.9
+    },
+    "link": {
+      "n": 47,
+      "seconds": 1119.8
+    },
+    "promo": {
+      "n": 23,
+      "seconds": 358.6
+    },
+    "trivia": {
+      "n": 11,
+      "seconds": 146.9
+    },
+    "jingle": {
+      "n": 12,
+      "seconds": 56.7
+    },
+    "back_announce": {
+      "n": 10,
+      "seconds": 90.0
+    }
+  },
+  "underrun_s": 0.0,
+  "underruns": [],
+  "min_buffer_s_observed": 573.7,
+  "min_buffer_at_air_s": 107.5,
+  "low_buffer_events": 0,
+  "render_tick_wall_s": {
+    "n": 178,
+    "p50": 0.95,
+    "p95": 16.73,
+    "max": 20.16
+  },
+  "qa_checked": 135,
+  "qa_failures": [],
+  "buffer_trace": [
+    {
+      "air_min": 0.0,
+      "buffered_s": 608.6,
+      "wall_s": 99.0
+    },
+    {
+      "air_min": 5.2,
+      "buffered_s": 600.7,
+      "wall_s": 140.0
+    },
+    {
+      "air_min": 10.1,
+      "buffered_s": 616.6,
+      "wall_s": 176.0
+    },
+    {
+      "air_min": 15.2,
+      "buffered_s": 615.3,
+      "wall_s": 194.6
+    },
+    {
+      "air_min": 20.0,
+      "buffered_s": 593.7,
+      "wall_s": 235.1
+    },
+    {
+      "air_min": 25.0,
+      "buffered_s": 608.6,
+      "wall_s": 283.9
+    },
+    {
+      "air_min": 30.2,
+      "buffered_s": 622.3,
+      "wall_s": 329.5
+    },
+    {
+      "air_min": 35.2,
+      "buffered_s": 607.8,
+      "wall_s": 355.7
+    },
+    {
+      "air_min": 40.2,
+      "buffered_s": 614.7,
+      "wall_s": 388.2
+    },
+    {
+      "air_min": 45.2,
+      "buffered_s": 620.2,
+      "wall_s": 421.2
+    },
+    {
+      "air_min": 50.1,
+      "buffered_s": 592.7,
+      "wall_s": 435.2
+    },
+    {
+      "air_min": 55.1,
+      "buffered_s": 602.9,
+      "wall_s": 469.6
+    }
+  ],
+  "pushes": [
+    {
+      "rid": 1,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440026444_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.64,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 2,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440028982_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 24.49,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 3,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 4,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440046700_link_sunday_tangerine.flac",
+      "kind": "link",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 5,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 6,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440057118_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 7,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440057208_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 8,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 9,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440065305_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 13.77,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 10,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 11,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440071597_jingle_station_id_voice_02.flac",
+      "kind": "jingle",
+      "duration_s": 7.32,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 12,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440071676_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 13,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 14,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440080835_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.03,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 15,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 16,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 17,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440085289_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 18,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440085370_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 19,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440093991_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.14,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 20,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440094817_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.42,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 21,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 22,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440114980_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 23,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 24,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440116349_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 25,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440116426_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 26,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 27,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440117717_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 12.12,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 28,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 29,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440123987_jingle_station_id_voice_01.flac",
+      "kind": "jingle",
+      "duration_s": 5.18,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 30,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440124063_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 31,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 32,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440125489_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.2,
+      "queue": "radio",
+      "at": 32.12
+    },
+    {
+      "rid": 33,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 32.12
+    },
+    {
+      "rid": 34,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 58.41
+    },
+    {
+      "rid": 35,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440129230_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 81.01
+    },
+    {
+      "rid": 36,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440129318_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 107.51
+    },
+    {
+      "rid": 37,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440130739_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.95,
+      "queue": "radio",
+      "at": 108.94
+    },
+    {
+      "rid": 38,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440131700_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.33,
+      "queue": "radio",
+      "at": 121.95
+    },
+    {
+      "rid": 39,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 121.95
+    },
+    {
+      "rid": 40,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440149429_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 165.51
+    },
+    {
+      "rid": 41,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 202.14
+    },
+    {
+      "rid": 42,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440150788_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 209.46
+    },
+    {
+      "rid": 43,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440150891_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 235.96
+    },
+    {
+      "rid": 44,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 258.56
+    },
+    {
+      "rid": 45,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440159575_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 12.36,
+      "queue": "radio",
+      "at": 291.69
+    },
+    {
+      "rid": 46,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 291.69
+    },
+    {
+      "rid": 47,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440166390_jingle_station_id_voice_03.flac",
+      "kind": "jingle",
+      "duration_s": 7.49,
+      "queue": "radio",
+      "at": 327.65
+    },
+    {
+      "rid": 48,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440166481_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 327.75
+    },
+    {
+      "rid": 49,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 350.51
+    },
+    {
+      "rid": 50,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440174558_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 8.74,
+      "queue": "radio",
+      "at": 383.07
+    },
+    {
+      "rid": 51,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 383.07
+    },
+    {
+      "rid": 52,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 409.35
+    },
+    {
+      "rid": 53,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440178393_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 435.85
+    },
+    {
+      "rid": 54,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440178496_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 458.45
+    },
+    {
+      "rid": 55,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440179772_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.14,
+      "queue": "radio",
+      "at": 459.74
+    },
+    {
+      "rid": 56,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440180677_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.47,
+      "queue": "radio",
+      "at": 474.34
+    },
+    {
+      "rid": 57,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 474.34
+    },
+    {
+      "rid": 58,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440199059_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 517.89
+    },
+    {
+      "rid": 59,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 552.87
+    },
+    {
+      "rid": 60,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440200670_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 584.55
+    },
+    {
+      "rid": 61,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440200761_link_sunday_tangerine.flac",
+      "kind": "link",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 584.65
+    },
+    {
+      "rid": 62,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 608.65
+    },
+    {
+      "rid": 63,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440202458_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 14.52,
+      "queue": "radio",
+      "at": 640.45
+    },
+    {
+      "rid": 64,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 640.45
+    },
+    {
+      "rid": 65,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440208498_jingle_station_id_voice_03.flac",
+      "kind": "jingle",
+      "duration_s": 7.49,
+      "queue": "radio",
+      "at": 666.73
+    },
+    {
+      "rid": 66,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440208643_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 681.18
+    },
+    {
+      "rid": 67,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 707.68
+    },
+    {
+      "rid": 68,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 740.95
+    },
+    {
+      "rid": 69,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 744.46
+    },
+    {
+      "rid": 70,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440214394_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 787.91
+    },
+    {
+      "rid": 71,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440214484_link_sunday_tangerine.flac",
+      "kind": "link",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 788.02
+    },
+    {
+      "rid": 72,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440215972_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.64,
+      "queue": "radio",
+      "at": 807.36
+    },
+    {
+      "rid": 73,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 823.86
+    },
+    {
+      "rid": 74,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440217085_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 850.15
+    },
+    {
+      "rid": 75,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 876.65
+    },
+    {
+      "rid": 76,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440219193_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 889.0
+    },
+    {
+      "rid": 77,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440219352_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 911.86
+    },
+    {
+      "rid": 78,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 938.81
+    },
+    {
+      "rid": 79,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440221211_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 13.0,
+      "queue": "radio",
+      "at": 961.41
+    },
+    {
+      "rid": 80,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 961.41
+    },
+    {
+      "rid": 81,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440236633_jingle_station_id_06.flac",
+      "kind": "jingle",
+      "duration_s": 3.0,
+      "queue": "radio",
+      "at": 996.65
+    },
+    {
+      "rid": 82,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440236710_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.06,
+      "queue": "radio",
+      "at": 996.74
+    },
+    {
+      "rid": 83,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 996.74
+    },
+    {
+      "rid": 84,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440253836_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 1056.09
+    },
+    {
+      "rid": 85,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 1063.23
+    },
+    {
+      "rid": 86,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440255319_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.08,
+      "queue": "radio",
+      "at": 1114.98
+    },
+    {
+      "rid": 87,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 1114.98
+    },
+    {
+      "rid": 88,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 1137.84
+    },
+    {
+      "rid": 89,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440258940_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 1161.94
+    },
+    {
+      "rid": 90,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440259019_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 1162.03
+    },
+    {
+      "rid": 91,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440260499_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.95,
+      "queue": "radio",
+      "at": 1198.99
+    },
+    {
+      "rid": 92,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440261531_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 24.34,
+      "queue": "radio",
+      "at": 1200.03
+    },
+    {
+      "rid": 93,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 1200.03
+    },
+    {
+      "rid": 94,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440278858_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 1266.29
+    },
+    {
+      "rid": 95,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 1267.55
+    },
+    {
+      "rid": 96,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440280202_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 1296.64
+    },
+    {
+      "rid": 97,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440280306_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 1320.74
+    },
+    {
+      "rid": 98,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 1340.19
+    },
+    {
+      "rid": 99,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440281802_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 12.64,
+      "queue": "radio",
+      "at": 1366.48
+    },
+    {
+      "rid": 100,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 1366.48
+    },
+    {
+      "rid": 101,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440287433_jingle_station_id_05.flac",
+      "kind": "jingle",
+      "duration_s": 4.0,
+      "queue": "radio",
+      "at": 1405.58
+    },
+    {
+      "rid": 102,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440287514_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.78,
+      "queue": "radio",
+      "at": 1405.68
+    },
+    {
+      "rid": 103,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 1405.68
+    },
+    {
+      "rid": 104,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440304105_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 1437.31
+    },
+    {
+      "rid": 105,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 1463.81
+    },
+    {
+      "rid": 106,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440305718_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 8.24,
+      "queue": "radio",
+      "at": 1486.67
+    },
+    {
+      "rid": 107,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 1486.67
+    },
+    {
+      "rid": 108,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 1528.84
+    },
+    {
+      "rid": 109,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440310642_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 1548.29
+    },
+    {
+      "rid": 110,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440310838_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 1561.3
+    },
+    {
+      "rid": 111,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440312507_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.64,
+      "queue": "radio",
+      "at": 1585.4
+    },
+    {
+      "rid": 112,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440313646_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 22.69,
+      "queue": "radio",
+      "at": 1586.56
+    },
+    {
+      "rid": 113,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 1586.56
+    },
+    {
+      "rid": 114,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440329762_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 1639.96
+    },
+    {
+      "rid": 115,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 1662.82
+    },
+    {
+      "rid": 116,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440331882_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 1689.1
+    },
+    {
+      "rid": 117,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440332016_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 1698.18
+    },
+    {
+      "rid": 118,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 1744.88
+    },
+    {
+      "rid": 119,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440333698_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 13.96,
+      "queue": "radio",
+      "at": 1759.33
+    },
+    {
+      "rid": 120,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 1759.33
+    },
+    {
+      "rid": 121,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440339100_jingle_station_id_voice_01.flac",
+      "kind": "jingle",
+      "duration_s": 5.18,
+      "queue": "radio",
+      "at": 1785.83
+    },
+    {
+      "rid": 122,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440339203_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 24.15,
+      "queue": "radio",
+      "at": 1793.77
+    },
+    {
+      "rid": 123,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 1793.77
+    },
+    {
+      "rid": 124,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440356009_link_sunday_tangerine.flac",
+      "kind": "link",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 1840.98
+    },
+    {
+      "rid": 125,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 1860.43
+    },
+    {
+      "rid": 126,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440357439_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.42,
+      "queue": "radio",
+      "at": 1883.03
+    },
+    {
+      "rid": 127,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 1883.03
+    },
+    {
+      "rid": 128,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 1926.03
+    },
+    {
+      "rid": 129,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440360976_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 1952.31
+    },
+    {
+      "rid": 130,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440361088_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 1964.96
+    },
+    {
+      "rid": 131,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440362430_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.64,
+      "queue": "radio",
+      "at": 1984.41
+    },
+    {
+      "rid": 132,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440363365_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 23.34,
+      "queue": "radio",
+      "at": 1985.36
+    },
+    {
+      "rid": 133,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 1985.36
+    },
+    {
+      "rid": 134,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440379216_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2036.8
+    },
+    {
+      "rid": 135,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 2060.9
+    },
+    {
+      "rid": 136,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440380704_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 2083.76
+    },
+    {
+      "rid": 137,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440380819_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 2111.45
+    },
+    {
+      "rid": 138,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 2134.05
+    },
+    {
+      "rid": 139,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440382217_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 12.02,
+      "queue": "radio",
+      "at": 2149.94
+    },
+    {
+      "rid": 140,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2149.94
+    },
+    {
+      "rid": 141,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440387691_jingle_station_id_01.flac",
+      "kind": "jingle",
+      "duration_s": 3.0,
+      "queue": "radio",
+      "at": 2184.07
+    },
+    {
+      "rid": 142,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440387782_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 2206.76
+    },
+    {
+      "rid": 143,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 2233.04
+    },
+    {
+      "rid": 144,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440389136_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.32,
+      "queue": "radio",
+      "at": 2233.1
+    },
+    {
+      "rid": 145,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 2233.1
+    },
+    {
+      "rid": 146,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 2280.0
+    },
+    {
+      "rid": 147,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440392851_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 2294.45
+    },
+    {
+      "rid": 148,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440392945_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2320.95
+    },
+    {
+      "rid": 149,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440394400_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.14,
+      "queue": "radio",
+      "at": 2347.23
+    },
+    {
+      "rid": 150,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440395284_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 24.68,
+      "queue": "radio",
+      "at": 2348.13
+    },
+    {
+      "rid": 151,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 2348.13
+    },
+    {
+      "rid": 152,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440413204_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 2384.05
+    },
+    {
+      "rid": 153,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 2413.39
+    },
+    {
+      "rid": 154,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440414667_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 2432.84
+    },
+    {
+      "rid": 155,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440414781_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 2455.44
+    },
+    {
+      "rid": 156,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2479.54
+    },
+    {
+      "rid": 157,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440416307_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 15.84,
+      "queue": "radio",
+      "at": 2515.46
+    },
+    {
+      "rid": 158,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 2515.46
+    },
+    {
+      "rid": 159,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440422498_jingle_station_id_04.flac",
+      "kind": "jingle",
+      "duration_s": 3.0,
+      "queue": "radio",
+      "at": 2538.32
+    },
+    {
+      "rid": 160,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440422579_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 2538.41
+    },
+    {
+      "rid": 161,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 2574.27
+    },
+    {
+      "rid": 162,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440424039_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.15,
+      "queue": "radio",
+      "at": 2605.24
+    },
+    {
+      "rid": 163,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2605.24
+    },
+    {
+      "rid": 164,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 2629.34
+    },
+    {
+      "rid": 165,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440428446_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 2655.84
+    },
+    {
+      "rid": 166,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440428537_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 2678.44
+    },
+    {
+      "rid": 167,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440429769_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.14,
+      "queue": "radio",
+      "at": 2679.69
+    },
+    {
+      "rid": 168,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440430674_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 21.9,
+      "queue": "radio",
+      "at": 2694.33
+    },
+    {
+      "rid": 169,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 2694.33
+    },
+    {
+      "rid": 170,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440447682_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2743.47
+    },
+    {
+      "rid": 171,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 2781.99
+    },
+    {
+      "rid": 172,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440449088_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 2782.04
+    },
+    {
+      "rid": 173,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440449231_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 2809.09
+    },
+    {
+      "rid": 174,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 2828.54
+    },
+    {
+      "rid": 175,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440450688_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 12.93,
+      "queue": "radio",
+      "at": 2864.15
+    },
+    {
+      "rid": 176,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 2864.15
+    },
+    {
+      "rid": 177,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440456249_jingle_station_id_03.flac",
+      "kind": "jingle",
+      "duration_s": 3.5,
+      "queue": "radio",
+      "at": 2886.75
+    },
+    {
+      "rid": 178,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440456326_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 2886.83
+    },
+    {
+      "rid": 179,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 2927.69
+    },
+    {
+      "rid": 180,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440457767_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 8.72,
+      "queue": "radio",
+      "at": 2927.75
+    },
+    {
+      "rid": 181,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 2927.75
+    },
+    {
+      "rid": 182,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 2982.37
+    },
+    {
+      "rid": 183,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440461514_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 3008.65
+    },
+    {
+      "rid": 184,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440461590_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 3008.73
+    },
+    {
+      "rid": 185,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440462911_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.64,
+      "queue": "radio",
+      "at": 3028.1
+    },
+    {
+      "rid": 186,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440463863_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 24.58,
+      "queue": "radio",
+      "at": 3029.07
+    },
+    {
+      "rid": 187,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 3029.07
+    },
+    {
+      "rid": 188,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440480724_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 3095.2
+    },
+    {
+      "rid": 189,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 3111.04
+    },
+    {
+      "rid": 190,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440482157_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 3133.9
+    },
+    {
+      "rid": 191,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440482293_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 3156.35
+    },
+    {
+      "rid": 192,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 3182.64
+    },
+    {
+      "rid": 193,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440483783_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 13.8,
+      "queue": "radio",
+      "at": 3191.79
+    },
+    {
+      "rid": 194,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 3191.79
+    },
+    {
+      "rid": 195,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440490354_jingle_station_id_05.flac",
+      "kind": "jingle",
+      "duration_s": 4.0,
+      "queue": "radio",
+      "at": 3240.89
+    },
+    {
+      "rid": 196,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440490437_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 3240.98
+    },
+    {
+      "rid": 197,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 3256.77
+    },
+    {
+      "rid": 198,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440491853_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.3,
+      "queue": "radio",
+      "at": 3283.36
+    },
+    {
+      "rid": 199,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 3283.36
+    },
+    {
+      "rid": 200,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 3331.54
+    },
+    {
+      "rid": 201,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440496125_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 3331.61
+    },
+    {
+      "rid": 202,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440496239_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 3358.04
+    },
+    {
+      "rid": 203,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440497618_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.95,
+      "queue": "radio",
+      "at": 3380.9
+    },
+    {
+      "rid": 204,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440498584_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.66,
+      "queue": "radio",
+      "at": 3381.88
+    },
+    {
+      "rid": 205,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 3381.88
+    },
+    {
+      "rid": 206,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440515042_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 3438.9
+    },
+    {
+      "rid": 207,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 3474.43
+    },
+    {
+      "rid": 208,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440516582_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 3504.22
+    },
+    {
+      "rid": 209,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440516658_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 3504.3
+    },
+    {
+      "rid": 210,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 3527.07
+    },
+    {
+      "rid": 211,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 3562.29
+    },
+    {
+      "rid": 212,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440518090_jingle_station_id_03.flac",
+      "kind": "jingle",
+      "duration_s": 3.5,
+      "queue": "radio",
+      "at": 3562.35
+    },
+    {
+      "rid": 213,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpxgo74il4\\rendered\\1791440518186_link_sunday_tangerine.flac",
+      "kind": "link",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 3584.89
+    }
+  ],
+  "checks": {
+    "air_time_reached": true,
+    "zero_underruns": true,
+    "buffer_never_below_min": true,
+    "no_tick_errors": true,
+    "no_unknown_pushes": true,
+    "no_vanished_items": true,
+    "spoken_items_rendered": true,
+    "qa_all_pass": true
+  },
+  "pass": true
+}

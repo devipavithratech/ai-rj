@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: ai-rj
+    folder: AI-RJ
+    type: file
+    disableDeletion: false
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

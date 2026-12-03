@@ -1,0 +1,25 @@
+#cloud-config
+# Single-VM AI-RJ station (ENG-141). Paste as "user data" when creating an Ubuntu 22.04/24.04 VM
+# (4 vCPU / 8 GB / 100+ GB SSD). It clones the repo and runs scripts/provision_vm.sh, which
+# installs Docker, the firewall, swap, a systemd unit for `docker compose up` and nightly backups.
+# Edit the three values in write_files below first. Progress: /var/log/cloud-init-output.log.
+package_update: true
+packages: [git, curl, ca-certificates]
+
+write_files:
+  - path: /etc/ai-rj/provision.env
+    permissions: "0600"
+    content: |
+      REPO_URL=https://github.com/CHANGE-ME/arffy-ai-rj.git
+      REPO_REF=main
+      APP_DIR=/opt/ai-rj
+      STATION_SUBDIR=ai-rj-poc-implementation-assets/architecture/station-orchestrator-poc/ai_rj_station
+      COMPOSE_PROFILES=ops
+      # LIVE_SOURCE_CIDR=203.0.113.10/32     # studio IP allowed to push to the harbor (port 8005)
+      # ADMIN_SSH_CIDR=198.51.100.0/24
+
+runcmd:
+  - [bash, -c, "set -a && . /etc/ai-rj/provision.env && set +a && git clone --branch \"$REPO_REF\" \"$REPO_URL\" \"$APP_DIR\" || true"]
+  - [bash, -c, "set -a && . /etc/ai-rj/provision.env && set +a && bash \"$APP_DIR/$STATION_SUBDIR/scripts/provision_vm.sh\""]
+
+final_message: "AI-RJ provisioning finished after $UPTIME s: systemctl status ai-rj; listen on http://<ip>:8000/live.mp3"

@@ -1,0 +1,2 @@
+week,date,listener_id,segment_id,segment_type,voice,language,naturalness,repetitiveness,annoyance,pronunciation,comments
+2026-W41,2026-10-07,L01,seg-0001,link,en-IN-NeerjaNeural,en,4,2,1,5,"example row - delete; scales: naturalness 1-5 (5=human-like), repetitiveness 1-5 (5=very repetitive), annoyance 1-5 (5=very annoying), pronunciation 1-5 (5=perfect)"

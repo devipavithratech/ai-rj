@@ -1,0 +1,11 @@
+{
+  "_comment": "TEMPLATE (ENG-086) - not deployed. Create with: lk sip inbound create livekit_inbound_trunk.json. Field names follow LiveKit SIP docs at time of writing; verify against your livekit-cli version.",
+  "trunk": {
+    "name": "station-call-in",
+    "numbers": ["+91XXXXXXXXXX"],
+    "allowed_addresses": ["<telephony-provider-signalling-IP/CIDR>"],
+    "auth_username": "<sip-user>",
+    "auth_password": "<sip-password-from-secret-store>",
+    "krisp_enabled": true
+  }
+}

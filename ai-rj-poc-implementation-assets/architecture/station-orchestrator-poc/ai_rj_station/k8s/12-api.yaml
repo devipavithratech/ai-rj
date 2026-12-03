@@ -1,0 +1,61 @@
+# FastAPI backend (image built from api/Dockerfile with the project root as build context).
+# Talks to Postgres, Redis, the shared /data volume (status.json, content), Icecast status and,
+# for admin controls, Liquidsoap telnet. Serves /metrics for Prometheus.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: ai-rj
+spec:
+  replicas: 1   # raise once now-playing fan-out goes through Redis pub/sub (check the API docs)
+  selector:
+    matchLabels: {app: api}
+  template:
+    metadata:
+      labels: {app: api}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      initContainers:
+        # Station content ships in this image (/content); copy missing files onto the shared
+        # volume (CONTENT_DIR=/data/content). No-clobber, so admin edits survive restarts.
+        - name: seed-content
+          image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-api:latest
+          command: ["sh", "-c", "mkdir -p /data/content && cp -rn /content/. /data/content/"]
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      containers:
+        - name: api
+          image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-api:latest
+          envFrom:
+            - configMapRef: {name: ai-rj-config}
+            - secretRef: {name: ai-rj-secrets}
+          ports:
+            - {containerPort: 8080, name: http}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          resources:
+            requests: {cpu: "100m", memory: "256Mi"}
+            limits: {cpu: "1", memory: "768Mi"}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 8080}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: 8080}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: ai-rj-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: ai-rj
+spec:
+  selector: {app: api}
+  ports:
+    - {name: http, port: 8080, targetPort: 8080}

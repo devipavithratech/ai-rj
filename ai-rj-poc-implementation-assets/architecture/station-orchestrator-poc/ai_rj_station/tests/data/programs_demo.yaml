@@ -1,0 +1,65 @@
+# Programs (ENG-102): who hosts when, in which voice and language, with which clock.
+# Each 1-hour program can have its own persona + voice. `approval: required` holds every spoken
+# segment until a producer approves it in the admin console (ENG-054); if the look-ahead buffer runs
+# low before approval, the segment is replaced by music (never aired unapproved).
+#
+# `show` describes the long-form segment (ENG-077) used by the `show` clock slot — e.g. the
+# "5-minute RJ segment after every 5-minute song" format: block seconds add up to target_s.
+programs:
+  - id: morning_magic
+    name: Morning Magic
+    persona: rj_nila
+    voice: nila_en
+    language: English with light Tamil words
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "06:00", end: "10:00"}
+    clock: morning_drive
+    approval: auto
+    topics: morning
+    bed: warm
+
+  - id: talk_hour
+    name: Nila's Talk Hour
+    description: One-hour show, 6 x (song + 5-minute RJ segment).
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [sat, sun], start: "10:00", end: "11:00"}
+    clock: talk_hour
+    approval: required
+    topics: weekend
+    bed: warm
+    show:
+      target_s: 300
+      blocks:
+        - {id: back_announce, seconds: 25}
+        - {id: topic, seconds: 75}
+        - {id: listener_corner, seconds: 60, optional: true}
+        - {id: local_info, seconds: 40}
+        - {id: sponsor, seconds: 35, optional: true}
+        - {id: trivia, seconds: 40}
+        - {id: tease, seconds: 25}
+
+  - id: night_owls
+    name: Night Owls
+    persona: rj_arjun
+    voice: arjun_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "22:00", end: "02:00"}
+    clock: night
+    approval: auto
+    topics: night
+    bed: calm
+
+  - id: all_day
+    name: AI-RJ All Day
+    persona: rj_nila
+    voice: nila_en
+    language: English
+    schedule: []              # default program: everything not covered above
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm

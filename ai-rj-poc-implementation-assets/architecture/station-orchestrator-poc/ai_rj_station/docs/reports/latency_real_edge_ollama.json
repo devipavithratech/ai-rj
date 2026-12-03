@@ -1,0 +1,699 @@
+{
+  "generated": "2026-10-08T10:39:11",
+  "host": "DeviPavithra-R",
+  "python": "3.10.8",
+  "tts_bench": {
+    "budget_ms": 400,
+    "variants": {
+      "edge-cold": {
+        "en": {
+          "voice": "en-IN-NeerjaNeural",
+          "n": 15,
+          "errors": [],
+          "n_errors": 0,
+          "first_audio_p50_ms": 864.3,
+          "first_audio_p95_ms": 1044.1,
+          "total_p50_ms": 1219.6,
+          "within_budget": false,
+          "rows": [
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 1260.3,
+              "total_ms": 1529.8,
+              "audio_s": 2.84
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 884.0,
+              "total_ms": 1220.2,
+              "audio_s": 3.16
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 853.8,
+              "total_ms": 1136.4,
+              "audio_s": 3.48
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 933.6,
+              "total_ms": 1396.2,
+              "audio_s": 5.02
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 842.5,
+              "total_ms": 1163.2,
+              "audio_s": 4.48
+            },
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 818.8,
+              "total_ms": 1095.9,
+              "audio_s": 2.84
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 894.9,
+              "total_ms": 1262.5,
+              "audio_s": 3.16
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 864.3,
+              "total_ms": 1219.6,
+              "audio_s": 3.48
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 807.9,
+              "total_ms": 1126.5,
+              "audio_s": 5.02
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 812.9,
+              "total_ms": 1167.3,
+              "audio_s": 4.48
+            },
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 821.2,
+              "total_ms": 1200.4,
+              "audio_s": 2.84
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 854.7,
+              "total_ms": 1165.3,
+              "audio_s": 3.16
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 951.2,
+              "total_ms": 1487.2,
+              "audio_s": 3.48
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 887.1,
+              "total_ms": 1225.0,
+              "audio_s": 5.02
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 951.5,
+              "total_ms": 1250.3,
+              "audio_s": 4.48
+            }
+          ]
+        },
+        "ta": {
+          "voice": "ta-IN-PallaviNeural",
+          "n": 15,
+          "errors": [],
+          "n_errors": 0,
+          "first_audio_p50_ms": 903.8,
+          "first_audio_p95_ms": 1021.1,
+          "total_p50_ms": 1248.4,
+          "within_budget": false,
+          "rows": [
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 1031.5,
+              "total_ms": 1302.5,
+              "audio_s": 1.86
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 903.8,
+              "total_ms": 1248.4,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 974.9,
+              "total_ms": 1266.6,
+              "audio_s": 2.26
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 853.3,
+              "total_ms": 1269.5,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 936.7,
+              "total_ms": 1377.7,
+              "audio_s": 2.64
+            },
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 885.4,
+              "total_ms": 1126.7,
+              "audio_s": 1.86
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 881.8,
+              "total_ms": 1246.0,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 952.4,
+              "total_ms": 1275.3,
+              "audio_s": 2.26
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 910.8,
+              "total_ms": 1287.4,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 828.9,
+              "total_ms": 1144.3,
+              "audio_s": 2.64
+            },
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 926.6,
+              "total_ms": 1182.7,
+              "audio_s": 1.86
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 887.8,
+              "total_ms": 1175.3,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 869.5,
+              "total_ms": 1217.2,
+              "audio_s": 2.26
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 868.7,
+              "total_ms": 1189.9,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 1016.7,
+              "total_ms": 1371.5,
+              "audio_s": 2.64
+            }
+          ]
+        }
+      },
+      "edge-keepalive": {
+        "en": {
+          "voice": "en-IN-NeerjaNeural",
+          "n": 15,
+          "errors": [],
+          "n_errors": 0,
+          "first_audio_p50_ms": 193.3,
+          "first_audio_p95_ms": 211.3,
+          "total_p50_ms": 318.4,
+          "within_budget": true,
+          "rows": [
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 198.8,
+              "total_ms": 318.4,
+              "audio_s": 2.84
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 200.4,
+              "total_ms": 314.8,
+              "audio_s": 3.16
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 194.7,
+              "total_ms": 326.9,
+              "audio_s": 3.48
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 206.9,
+              "total_ms": 320.9,
+              "audio_s": 5.02
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 221.5,
+              "total_ms": 359.0,
+              "audio_s": 4.48
+            },
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 199.2,
+              "total_ms": 333.3,
+              "audio_s": 2.84
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 193.3,
+              "total_ms": 294.0,
+              "audio_s": 3.16
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 154.2,
+              "total_ms": 244.1,
+              "audio_s": 3.48
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 182.3,
+              "total_ms": 313.3,
+              "audio_s": 5.02
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 178.5,
+              "total_ms": 303.5,
+              "audio_s": 4.48
+            },
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 179.1,
+              "total_ms": 359.5,
+              "audio_s": 2.84
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 190.7,
+              "total_ms": 301.9,
+              "audio_s": 3.16
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 191.1,
+              "total_ms": 338.8,
+              "audio_s": 3.48
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 195.2,
+              "total_ms": 329.1,
+              "audio_s": 5.02
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 171.2,
+              "total_ms": 311.9,
+              "audio_s": 4.48
+            }
+          ]
+        },
+        "ta": {
+          "voice": "ta-IN-PallaviNeural",
+          "n": 15,
+          "errors": [],
+          "n_errors": 0,
+          "first_audio_p50_ms": 231.5,
+          "first_audio_p95_ms": 276.7,
+          "total_p50_ms": 384.0,
+          "within_budget": true,
+          "rows": [
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 253.4,
+              "total_ms": 383.3,
+              "audio_s": 1.86
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 304.6,
+              "total_ms": 450.4,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 254.9,
+              "total_ms": 535.5,
+              "audio_s": 2.26
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 222.7,
+              "total_ms": 373.4,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 261.6,
+              "total_ms": 419.3,
+              "audio_s": 2.64
+            },
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 214.9,
+              "total_ms": 394.6,
+              "audio_s": 1.86
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 209.7,
+              "total_ms": 355.6,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 231.5,
+              "total_ms": 384.0,
+              "audio_s": 2.26
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 224.0,
+              "total_ms": 442.3,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 251.3,
+              "total_ms": 340.4,
+              "audio_s": 2.64
+            },
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 233.7,
+              "total_ms": 315.7,
+              "audio_s": 1.86
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 228.5,
+              "total_ms": 341.6,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 222.2,
+              "total_ms": 402.3,
+              "audio_s": 2.26
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 218.4,
+              "total_ms": 356.0,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 264.7,
+              "total_ms": 442.5,
+              "audio_s": 2.64
+            }
+          ]
+        }
+      },
+      "synth-then-chunk": {
+        "en": {
+          "voice": "en-IN-NeerjaNeural",
+          "n": 15,
+          "errors": [],
+          "n_errors": 0,
+          "first_audio_p50_ms": 1420.7,
+          "first_audio_p95_ms": 2276.1,
+          "total_p50_ms": 1426.4,
+          "within_budget": false,
+          "rows": [
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 1349.5,
+              "total_ms": 1353.1,
+              "audio_s": 2.76
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 1355.7,
+              "total_ms": 1360.4,
+              "audio_s": 3.2
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 1269.9,
+              "total_ms": 1273.9,
+              "audio_s": 3.52
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 2203.2,
+              "total_ms": 2208.7,
+              "audio_s": 5.1
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 1729.7,
+              "total_ms": 1735.2,
+              "audio_s": 4.38
+            },
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 1241.2,
+              "total_ms": 1244.9,
+              "audio_s": 2.76
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 1550.7,
+              "total_ms": 1555.9,
+              "audio_s": 3.28
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 1199.9,
+              "total_ms": 1204.0,
+              "audio_s": 3.42
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 1420.7,
+              "total_ms": 1426.4,
+              "audio_s": 5.04
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 1654.9,
+              "total_ms": 1660.2,
+              "audio_s": 4.6
+            },
+            {
+              "text": "Thanks for calling in, Priya!",
+              "first_audio_ms": 1364.1,
+              "total_ms": 1367.8,
+              "audio_s": 2.92
+            },
+            {
+              "text": "Lovely to have you on the show tonight.",
+              "first_audio_ms": 1912.8,
+              "total_ms": 1918.9,
+              "audio_s": 3.1
+            },
+            {
+              "text": "That one is coming right up after the break.",
+              "first_audio_ms": 1807.8,
+              "total_ms": 1811.6,
+              "audio_s": 3.58
+            },
+            {
+              "text": "Stay tuned, stay sunny, and keep those requests coming.",
+              "first_audio_ms": 1253.1,
+              "total_ms": 1258.7,
+              "audio_s": 4.9
+            },
+            {
+              "text": "It's a warm evening in Chennai, so let's keep it easy.",
+              "first_audio_ms": 2446.2,
+              "total_ms": 2451.0,
+              "audio_s": 4.4
+            }
+          ]
+        },
+        "ta": {
+          "voice": "ta-IN-PallaviNeural",
+          "n": 15,
+          "errors": [],
+          "n_errors": 0,
+          "first_audio_p50_ms": 1583.8,
+          "first_audio_p95_ms": 2111.5,
+          "total_p50_ms": 1587.1,
+          "within_budget": false,
+          "rows": [
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 1911.7,
+              "total_ms": 1914.1,
+              "audio_s": 1.88
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 1996.9,
+              "total_ms": 2001.3,
+              "audio_s": 2.82
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 2215.3,
+              "total_ms": 2218.7,
+              "audio_s": 2.36
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 1583.8,
+              "total_ms": 1587.1,
+              "audio_s": 2.98
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 1248.8,
+              "total_ms": 1252.6,
+              "audio_s": 2.68
+            },
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 1209.1,
+              "total_ms": 1211.8,
+              "audio_s": 1.88
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 2067.0,
+              "total_ms": 2070.3,
+              "audio_s": 2.84
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 1514.3,
+              "total_ms": 1517.8,
+              "audio_s": 2.32
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 2013.1,
+              "total_ms": 2018.7,
+              "audio_s": 2.86
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 1176.6,
+              "total_ms": 1180.2,
+              "audio_s": 2.68
+            },
+            {
+              "text": "வணக்கம் பிரியா!",
+              "first_audio_ms": 1288.6,
+              "total_ms": 1291.1,
+              "audio_s": 1.88
+            },
+            {
+              "text": "நிகழ்ச்சிக்கு அழைத்ததற்கு மிக்க நன்றி.",
+              "first_audio_ms": 1838.6,
+              "total_ms": 1842.8,
+              "audio_s": 2.96
+            },
+            {
+              "text": "உங்கள் பாடல் அடுத்ததாக வருகிறது.",
+              "first_audio_ms": 1099.1,
+              "total_ms": 1102.1,
+              "audio_s": 2.28
+            },
+            {
+              "text": "இன்று மாலை சென்னையில் இதமான வானிலை.",
+              "first_audio_ms": 1239.4,
+              "total_ms": 1243.0,
+              "audio_s": 2.88
+            },
+            {
+              "text": "தொடர்ந்து கேளுங்கள், இசை நிற்காது.",
+              "first_audio_ms": 1995.2,
+              "total_ms": 1998.6,
+              "audio_s": 2.72
+            }
+          ]
+        }
+      }
+    }
+  },
+  "session": {
+    "vendors": {
+      "asr": "SIMULATED (250 ms fixed delay, no ASR vendor)",
+      "llm": "ollama-stream:llama3.2:1b",
+      "tts": "stream:edge-native+keepalive",
+      "llm_model": "llama3.2:1b",
+      "replies": [
+        "RJ Nila here, the station's AI host.",
+        "We have some great holiday playlists available on our app and website if you'd like to explore those instead of playing specific songs.",
+        "How can I help with that while you're calling in?",
+        "RJ Nila here, the station's AI host.",
+        "We've had some wonderful listeners like you share their favorite songs or memories to brighten up our evenings.",
+        "Have a great rest of your evening, Ravi!",
+        "RJ Nila here, the station's AI host.",
+        "We hope you do well on your exam,",
+        "Kavya - take care and good luck with your studies tomorrow.",
+        "Would you like to discuss some study tips or common exam-related questions?",
+        "RJ Nila here, the station's AI host.",
+        "We're glad you enjoy our show,"
+      ]
+    },
+    "report": {
+      "turns": 10,
+      "stages": {
+        "asr": {
+          "n": 10,
+          "p50_ms": 256.8,
+          "p95_ms": 262.2,
+          "budget_ms": 500,
+          "within_budget": true
+        },
+        "llm_ttft": {
+          "n": 10,
+          "p50_ms": 964.1,
+          "p95_ms": 5606.0,
+          "budget_ms": 700,
+          "within_budget": false
+        },
+        "chunker": {
+          "n": 10,
+          "p50_ms": 168.5,
+          "p95_ms": 175.4,
+          "budget_ms": 300,
+          "within_budget": true
+        },
+        "tts_first_audio": {
+          "n": 10,
+          "p50_ms": 225.1,
+          "p95_ms": 461.4,
+          "budget_ms": 400,
+          "within_budget": false
+        },
+        "playout": {
+          "n": 10,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "budget_ms": 100,
+          "within_budget": true
+        },
+        "voice_to_voice": {
+          "n": 10,
+          "p50_ms": 2033.8,
+          "p95_ms": 6681.8,
+          "budget_ms": 1500,
+          "within_budget": false
+        }
+      },
+      "vad_hangover_ms": 300,
+      "pass": false
+    }
+  }
+}

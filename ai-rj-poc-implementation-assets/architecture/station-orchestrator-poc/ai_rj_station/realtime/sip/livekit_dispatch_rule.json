@@ -1,0 +1,15 @@
+{
+  "_comment": "TEMPLATE (ENG-086) - not deployed. Each inbound call gets its own room (call-<n>) and the ai-rj caller agent is dispatched into it. Create with: lk sip dispatch create livekit_dispatch_rule.json",
+  "dispatch_rule": {
+    "name": "station-call-in-to-agent",
+    "trunk_ids": ["<trunk id printed by 'lk sip inbound create'>"],
+    "rule": {
+      "dispatchRuleIndividual": {
+        "roomPrefix": "call-"
+      }
+    },
+    "room_config": {
+      "agents": [{ "agentName": "ai-rj-caller" }]
+    }
+  }
+}

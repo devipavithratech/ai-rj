@@ -1,0 +1,443 @@
+{
+  "mode": "render",
+  "air_hours": 0.25,
+  "llm": "ollama",
+  "tts": "edge",
+  "clock_scale": 1.0,
+  "target_buffer_s": 300.0,
+  "min_buffer_s": 60.0,
+  "started_air_at": "2026-01-05T06:00:00",
+  "real_seconds": 1329.3,
+  "prefill_real_seconds": 413.2,
+  "ticks": 35,
+  "tick_errors": 0,
+  "station_errors": 0,
+  "template_fallbacks": 10,
+  "station_qa_gate_failures": 0,
+  "rendered_by_kind": {
+    "station_id": 3,
+    "weather_time": 3,
+    "link": 8,
+    "trivia": 2,
+    "back_announce": 2
+  },
+  "items_pushed": 39,
+  "items_aired": 39,
+  "air_time_s": 973.2,
+  "aired_audio_s": 785.1,
+  "items_by_kind": {
+    "station_id": {
+      "n": 3,
+      "seconds": 26.8
+    },
+    "weather_time": {
+      "n": 3,
+      "seconds": 83.5
+    },
+    "plain": {
+      "n": 15,
+      "seconds": 366.2
+    },
+    "link": {
+      "n": 8,
+      "seconds": 180.9
+    },
+    "promo": {
+      "n": 4,
+      "seconds": 62.7
+    },
+    "trivia": {
+      "n": 2,
+      "seconds": 42.0
+    },
+    "jingle": {
+      "n": 2,
+      "seconds": 7.5
+    },
+    "back_announce": {
+      "n": 2,
+      "seconds": 15.9
+    }
+  },
+  "underrun_s": 188.102,
+  "underruns": [
+    [
+      613.067709,
+      15.125072500250326
+    ],
+    [
+      678.1156165002504,
+      59.217300699883026
+    ],
+    [
+      802.1003542001336,
+      43.436476900069806
+    ],
+    [
+      855.0225001002034,
+      30.02547639988336
+    ],
+    [
+      932.9226705000867,
+      40.297750899799325
+    ]
+  ],
+  "min_buffer_s_observed": 0.0,
+  "min_buffer_at_air_s": 628.2,
+  "low_buffer_events": 9,
+  "render_tick_wall_s": {
+    "n": 32,
+    "p50": 36.9,
+    "p95": 113.74,
+    "max": 119.41
+  },
+  "qa_checked": 30,
+  "qa_failures": [],
+  "buffer_trace": [
+    {
+      "air_min": 0.0,
+      "buffered_s": 301.2,
+      "wall_s": 413.2
+    },
+    {
+      "air_min": 5.9,
+      "buffered_s": 99.7,
+      "wall_s": 706.3
+    },
+    {
+      "air_min": 10.5,
+      "buffered_s": 0.0,
+      "wall_s": 978.4
+    },
+    {
+      "air_min": 16.2,
+      "buffered_s": 0.0,
+      "wall_s": 1323.4
+    }
+  ],
+  "pushes": [
+    {
+      "rid": 1,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791437824315_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 7.8,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 2,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791437873170_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 29.41,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 3,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 4,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791437915015_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 5,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 6,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791437962783_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 7,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791437962872_link_neon_monsoon.flac",
+      "kind": "link",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 8,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 9,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438029091_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 21.07,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 10,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 11,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438063374_jingle_station_id_03.flac",
+      "kind": "jingle",
+      "duration_s": 3.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 12,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438063447_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 13,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 14,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438173645_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 9.54,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 15,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 0.0
+    },
+    {
+      "rid": 16,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 7.8
+    },
+    {
+      "rid": 17,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438237855_promo_house_promo_02.flac",
+      "kind": "promo",
+      "duration_s": 16.5,
+      "queue": "radio",
+      "at": 37.21
+    },
+    {
+      "rid": 18,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438237990_link_sunday_tangerine.flac",
+      "kind": "link",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 63.49
+    },
+    {
+      "rid": 19,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438334069_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 9.49,
+      "queue": "radio",
+      "at": 112.8
+    },
+    {
+      "rid": 20,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438368794_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 29.11,
+      "queue": "radio",
+      "at": 194.28
+    },
+    {
+      "rid": 21,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 194.28
+    },
+    {
+      "rid": 22,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438468869_link_glass_horizons.flac",
+      "kind": "link",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 294.36
+    },
+    {
+      "rid": 23,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 356.15
+    },
+    {
+      "rid": 24,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438530706_promo_house_promo_03.flac",
+      "kind": "promo",
+      "duration_s": 14.45,
+      "queue": "radio",
+      "at": 356.23
+    },
+    {
+      "rid": 25,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438530782_link_midnight_metro.flac",
+      "kind": "link",
+      "duration_s": 19.46,
+      "queue": "radio",
+      "at": 356.31
+    },
+    {
+      "rid": 26,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\b99d01f40ce9d11a.flac",
+      "kind": "plain",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 474.49
+    },
+    {
+      "rid": 27,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438649047_trivia_trivia.flac",
+      "kind": "trivia",
+      "duration_s": 20.86,
+      "queue": "radio",
+      "at": 474.57
+    },
+    {
+      "rid": 28,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\841e4320c50bf617.flac",
+      "kind": "plain",
+      "duration_s": 26.5,
+      "queue": "radio",
+      "at": 474.57
+    },
+    {
+      "rid": 29,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438683180_jingle_station_id_05.flac",
+      "kind": "jingle",
+      "duration_s": 4.0,
+      "queue": "radio",
+      "at": 508.68
+    },
+    {
+      "rid": 30,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438683255_link_tidal_static.flac",
+      "kind": "link",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 508.78
+    },
+    {
+      "rid": 31,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\081d7ce02bcbbc40.flac",
+      "kind": "plain",
+      "duration_s": 19.45,
+      "queue": "radio",
+      "at": 628.19
+    },
+    {
+      "rid": 32,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438802977_back_announce_back_announce.flac",
+      "kind": "back_announce",
+      "duration_s": 6.37,
+      "queue": "radio",
+      "at": 628.49
+    },
+    {
+      "rid": 33,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\7bec325509341ba1.flac",
+      "kind": "plain",
+      "duration_s": 24.1,
+      "queue": "radio",
+      "at": 628.49
+    },
+    {
+      "rid": 34,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\9c4e8135b7308190.flac",
+      "kind": "plain",
+      "duration_s": 22.6,
+      "queue": "radio",
+      "at": 737.33
+    },
+    {
+      "rid": 35,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438911885_promo_house_promo_01.flac",
+      "kind": "promo",
+      "duration_s": 15.89,
+      "queue": "radio",
+      "at": 737.4
+    },
+    {
+      "rid": 36,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791438911958_link_paper_lanterns.flac",
+      "kind": "link",
+      "duration_s": 26.28,
+      "queue": "radio",
+      "at": 737.48
+    },
+    {
+      "rid": 37,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791439020046_station_id_station_id.flac",
+      "kind": "station_id",
+      "duration_s": 9.49,
+      "queue": "radio",
+      "at": 845.54
+    },
+    {
+      "rid": 38,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\rendered\\1791439059525_weather_time_weather_time.flac",
+      "kind": "weather_time",
+      "duration_s": 25.02,
+      "queue": "radio",
+      "at": 885.05
+    },
+    {
+      "rid": 39,
+      "path": "C:\\Users\\DEVIPA~1\\AppData\\Local\\Temp\\tmpt0jo0hsl\\cache\\9dd87d8ada4ce650.flac",
+      "kind": "plain",
+      "duration_s": 22.86,
+      "queue": "radio",
+      "at": 885.05
+    }
+  ],
+  "checks": {
+    "air_time_reached": true,
+    "zero_underruns": false,
+    "buffer_never_below_min": false,
+    "no_tick_errors": true,
+    "no_unknown_pushes": true,
+    "no_vanished_items": false,
+    "spoken_items_rendered": true,
+    "qa_all_pass": true
+  },
+  "pass": false
+}

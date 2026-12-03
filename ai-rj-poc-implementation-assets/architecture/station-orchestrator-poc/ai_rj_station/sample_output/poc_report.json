@@ -1,0 +1,14 @@
+{
+  "voice_start_s": 0.52,
+  "voice_end_s": 7.21,
+  "intro_end_s": 9.6,
+  "voice_ends_before_vocals": true,
+  "duck_depth_db": 10.1,
+  "music_recovery_delta_db": 0.0,
+  "final_lufs": -16.0,
+  "tempo": 1.0,
+  "llm": "template",
+  "tts_engine": "espeak-ng",
+  "script": "Good morning! A shout-out to Priya: Happy birthday Anna! Here's Neon Monsoon by The Synthetic Sparrows.",
+  "seconds_to_build": 1.9
+}

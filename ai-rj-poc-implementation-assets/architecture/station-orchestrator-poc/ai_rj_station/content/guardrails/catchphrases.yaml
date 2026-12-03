@@ -1,0 +1,7 @@
+# RJ catchphrases with a cooldown (ENG-030): each may air at most once per cooldown window
+# (2 hours or 8 RJ items, whichever is longer ago).
+cooldown_minutes: 120
+cooldown_items: 8
+phrases: [stay tuned, keep it locked, don't touch that dial, vibe check, turn it up, you're listening to,
+          let's get this party started, sit back and relax, here's a banger, feel-good vibes, good vibes only,
+          without further ado]

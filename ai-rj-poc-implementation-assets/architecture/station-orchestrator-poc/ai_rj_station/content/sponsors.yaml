@@ -1,0 +1,19 @@
+# Sponsor / house promo reads (ENG-037, ENG-102). Read VERBATIM by the `promo` slot — the LLM never
+# rewrites a paid read. Text still passes the blocklist before airing.
+sponsors:
+  - id: house_requests
+    name: AI-RJ Radio
+    kind: house
+    text: "Want to hear your name on air? Send a dedication from our website and RJ Nila might read it out next."
+    start: 2026-01-01
+    end: 2027-12-31
+    programs: []            # empty = all programs
+    max_per_hour: 2
+  - id: house_app
+    name: AI-RJ Radio
+    kind: house
+    text: "Take AI-RJ Radio with you. Add the player to your home screen and the music follows you everywhere."
+    start: 2026-01-01
+    end: 2027-12-31
+    programs: []
+    max_per_hour: 1

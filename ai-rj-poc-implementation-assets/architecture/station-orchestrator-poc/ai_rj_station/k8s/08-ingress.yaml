@@ -1,0 +1,51 @@
+# Public entry point. Everything goes to the web nginx (player, /api/, /ws/, /hls/, rate limits
+# and security headers — web/nginx.conf), except the long-lived audio streams, which go straight
+# to Icecast. The Liquidsoap telnet port, Postgres, Redis and /internal/ are never exposed.
+# Requires an Ingress controller (nginx, etc.) and — for anything public — TLS via cert-manager.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-rj-stream
+  namespace: ai-rj
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"     # don't buffer a live audio stream
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"  # keep long-lived listener / WebSocket connections open
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    # cert-manager.io/cluster-issuer: letsencrypt-prod       # uncomment once cert-manager is set up
+    # Optional WAF (ENG-100), ingress-nginx's built-in ModSecurity + OWASP CRS. Same intent as the
+    # compose overlay ops/compose/docker-compose.waf.yml (exclusions: ops/waf/). Start with
+    # DetectionOnly, read the controller's audit log for a week, then switch SecRuleEngine to On.
+    # Note: ingress-nginx has deprecated its ModSecurity integration; on newer controllers run the
+    # owasp/modsecurity-crs image as a Deployment in front of `web` instead (same env as the overlay).
+    # nginx.ingress.kubernetes.io/enable-modsecurity: "true"
+    # nginx.ingress.kubernetes.io/enable-owasp-core-rules: "true"
+    # nginx.ingress.kubernetes.io/modsecurity-snippet: |
+    #   SecRuleEngine DetectionOnly
+    #   SecResponseBodyAccess Off
+    #   SecRequestBodyLimit 3145728
+    #   SecRule REQUEST_URI "@beginsWith /api/admin/content" "id:10003,phase:1,pass,nolog,ctl:ruleRemoveById=932100-932999,ctl:ruleRemoveById=933100-933999,ctl:ruleRemoveById=934100-934999"
+    #   SecRule REQUEST_URI "@streq /api/requests/voice" "id:10004,phase:1,pass,nolog,ctl:ruleRemoveById=920120,ctl:ruleRemoveById=922100-922199"
+spec:
+  ingressClassName: nginx   # change to whatever your cluster's Ingress controller uses
+  rules:
+    - host: radio.CHANGE-ME.example.com
+      http:
+        paths:
+          - path: /live.mp3
+            pathType: Exact
+            backend:
+              service: {name: icecast, port: {number: 8000}}
+          - path: /live.aac
+            pathType: Exact
+            backend:
+              service: {name: icecast, port: {number: 8000}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: web, port: {number: 80}}
+  # tls:
+  #   - hosts: [radio.CHANGE-ME.example.com]
+  #     secretName: ai-rj-stream-tls
+# CDN (ENG-091): point a CDN (CloudFront / Cloudflare / Fastly) at this host and cache /hls/*
+# (segments are immutable; the .m3u8 is served with max-age=2). Listeners on HLS keep playing
+# from cached segments for a short Icecast outage; /live.* must bypass the CDN cache.

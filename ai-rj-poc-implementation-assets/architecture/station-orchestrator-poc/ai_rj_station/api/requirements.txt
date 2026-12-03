@@ -1,0 +1,6 @@
+# API service (Agent E). The orchestrator requirements (SQLAlchemy, PyYAML, ...) are installed too.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+# optional: shared now-playing + rate limits across API replicas
+# redis>=5

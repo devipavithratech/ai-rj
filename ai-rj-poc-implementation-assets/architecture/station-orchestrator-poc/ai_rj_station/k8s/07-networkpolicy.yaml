@@ -1,0 +1,102 @@
+# Default-deny ingress within the namespace, then explicit allows. The rule that matters most:
+# Liquidsoap's telnet control port (1234) has NO authentication — only the orchestrator may reach
+# it (the API's admin controls are command files that the orchestrator executes), never anything
+# outside.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ai-rj
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-liquidsoap-control-and-harbor
+  namespace: ai-rj
+spec:
+  podSelector: {matchLabels: {app: liquidsoap}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: orchestrator}}
+      ports: [{protocol: TCP, port: 1234}]
+    # Harbor (live / client feed) is password protected; narrow `from` to your studio's
+    # LoadBalancer source ranges or ingress-controller namespace if you expose it.
+    - from: []
+      ports: [{protocol: TCP, port: 8005}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-icecast
+  namespace: ai-rj
+spec:
+  podSelector: {matchLabels: {app: icecast}}
+  policyTypes: [Ingress]
+  ingress:
+    # Sources (primary + standby playout) and listeners (via the Ingress controller / web proxy).
+    # The public boundary is the Ingress/LB; tighten `from` to the ingress-controller namespace for
+    # defense in depth.
+    - from: []
+      ports: [{protocol: TCP, port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-web
+  namespace: ai-rj
+spec:
+  podSelector: {matchLabels: {app: web}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: []
+      ports: [{protocol: TCP, port: 80}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api
+  namespace: ai-rj
+spec:
+  podSelector: {matchLabels: {app: api}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: web}}          # public /api/ and /ws/ via nginx
+        - podSelector: {matchLabels: {app: liquidsoap}}   # /internal/now-playing
+        - podSelector: {matchLabels: {app: orchestrator}}
+        # Prometheus scraping /metrics from a monitoring namespace (kube-prometheus-stack).
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}
+      ports: [{protocol: TCP, port: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-postgres
+  namespace: ai-rj
+spec:
+  podSelector: {matchLabels: {app: postgres}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: api}}
+        - podSelector: {matchLabels: {app: orchestrator}}
+        - podSelector: {matchLabels: {app: ai-rj-backup}}
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-redis
+  namespace: ai-rj
+spec:
+  podSelector: {matchLabels: {app: redis}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: api}}
+        - podSelector: {matchLabels: {app: orchestrator}}
+      ports: [{protocol: TCP, port: 6379}]

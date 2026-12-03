@@ -1,0 +1,34 @@
+# TTS bake-off config (ENG-013). 20 scripts x N voices; edit voices to the shortlisted engines.
+# Scripts mix English, Tamil and Tamil-English (Tanglish) for the Mukil Mathi FM audience
+# (see docs/decisions/ADR-0001-language-station-audience.md). All lines are original demo copy.
+seed: 7
+
+voices:
+  - {id: edge-ta-pallavi, provider: edge, voice: ta-IN-PallaviNeural, language: ta-IN}
+  - {id: edge-ta-valluvar, provider: edge, voice: ta-IN-ValluvarNeural, language: ta-IN}
+  - {id: edge-en-neerja, provider: edge, voice: en-IN-NeerjaNeural, language: en-IN}
+  - {id: azure-ta-pallavi, provider: azure, voice: ta-IN-PallaviNeural, language: ta-IN}   # needs AZURE_SPEECH_KEY/REGION
+  - {id: piper-en, provider: piper, voice: en_US-lessac-medium, language: en-US}         # self-hosted (ENG-104)
+  - {id: espeak-baseline, provider: espeak, voice: ta, language: ta-IN}                  # robotic floor / sanity check
+
+scripts:
+  - {id: s01-greeting-en, language: en, text: "Good morning, Coimbatore! You're tuned in to Mukil Mathi FM, and the sun is already out."}
+  - {id: s02-greeting-ta, language: ta, text: "காலை வணக்கம்! முகில் மதி எஃப்எம்-க்கு உங்களை அன்புடன் வரவேற்கிறோம்."}
+  - {id: s03-tanglish, language: ta-en, text: "Hello friends, இன்னைக்கு weather செம்மையா இருக்கு, so let's start with a happy song!"}
+  - {id: s04-time-temp, language: en, text: "It's 7:42 on a Monday, 29 degrees and partly cloudy. Perfect weather for a filter coffee."}
+  - {id: s05-time-ta, language: ta, text: "இப்போது நேரம் காலை ஏழு மணி நாற்பது நிமிடம். வெப்பநிலை இருபத்தொன்பது டிகிரி."}
+  - {id: s06-names, language: ta-en, text: "Next up, a melody inspired by Ilaiyaraaja and A. R. Rahman, from our friends in Thanjavur and Tirunelveli."}
+  - {id: s07-dedication, language: en, text: "A big shout-out to Priya, who says happy birthday to her sister Anitha. This one is for you!"}
+  - {id: s08-dedication-ta, language: ta, text: "சென்னையிலிருந்து கார்த்திக், தன் அம்மாவுக்கு பிறந்தநாள் வாழ்த்துக்கள் சொல்கிறார்."}
+  - {id: s09-excited, language: en, text: "Oh, this is the one you've all been asking for! Turn it up, it's time to dance!"}
+  - {id: s10-calm-night, language: en, text: "It's getting late, so let's slow things down. Close your eyes and let this one carry you."}
+  - {id: s11-calm-night-ta, language: ta, text: "இரவு நேரம் ஆயிடுச்சு. மெல்லிசையோடு கொஞ்சம் ஓய்வெடுங்கள்."}
+  - {id: s12-loanwords, language: ta-en, text: "Traffic update: Avinashi Road-ல slow-ஆ இருக்கு, so please take the flyover."}
+  - {id: s13-numbers, language: en, text: "That was track number three of our top five countdown. Two more to go before nine o'clock."}
+  - {id: s14-question, language: en, text: "What's your favourite rainy-day song? Send it in, and we might play it next hour."}
+  - {id: s15-disclosure, language: en, text: "Quick note: I'm Nila, the station's AI host. A real team chooses the music and checks what goes on air."}
+  - {id: s16-disclosure-ta, language: ta, text: "நான் நிலா, இந்த நிலையத்தின் செயற்கை நுண்ணறிவு தொகுப்பாளர்."}
+  - {id: s17-long-link, language: en, text: "Before the next song, a little story. This track started as a hummed tune on a bus ride, and the band finished it in one rainy weekend. Here it is."}
+  - {id: s18-station-id, language: ta-en, text: "நீங்கள் கேட்டுக்கொண்டிருப்பது Mukil Mathi FM, your feel-good station, twenty-four seven!"}
+  - {id: s19-backannounce, language: en, text: "That was Neon Monsoon by The Synthetic Sparrows. Still humming it? Me too."}
+  - {id: s20-stamina, language: en, text: "Coming up after the break: more music, your requests, and the weather for the weekend. Stay with us, we've got a great hour lined up for you, so don't go anywhere."}

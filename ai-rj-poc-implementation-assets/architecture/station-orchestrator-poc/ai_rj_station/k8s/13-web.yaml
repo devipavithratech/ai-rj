@@ -1,0 +1,51 @@
+# Web edge: React player/admin build (nginx) + reverse proxy for /api/, /ws/, the streams, and HLS files
+# read straight from the shared volume (image built from ops/web/Dockerfile; config is
+# web/nginx.conf: rate limits, security headers, /internal/ blocked).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ai-rj
+spec:
+  replicas: 2   # stateless; scale freely
+  selector:
+    matchLabels: {app: web}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      containers:
+        - name: web
+          image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-web:latest
+          env:
+            # nginx's resolver ignores search domains: use FQDNs.
+            - {name: NGINX_RESOLVER, value: kube-dns.kube-system.svc.cluster.local}
+            - {name: API_UPSTREAM, value: "api.ai-rj.svc.cluster.local:8080"}
+            - {name: ICECAST_UPSTREAM, value: "icecast.ai-rj.svc.cluster.local:8000"}
+            - {name: NGINX_TRUSTED_PROXY, value: 10.0.0.0/8}   # pod CIDR of your ingress controller
+          ports:
+            - {containerPort: 80, name: http}
+          volumeMounts:
+            - {name: data, mountPath: /data/hls, subPath: hls, readOnly: true}
+          resources:
+            requests: {cpu: "50m", memory: "32Mi"}
+            limits: {cpu: "500m", memory: "128Mi"}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 80}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: 80}
+            periodSeconds: 20
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: ai-rj-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: ai-rj
+spec:
+  selector: {app: web}
+  ports:
+    - {name: http, port: 80, targetPort: 80}

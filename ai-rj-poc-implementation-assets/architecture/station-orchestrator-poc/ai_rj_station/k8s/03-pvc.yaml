@@ -1,0 +1,18 @@
+# IMPORTANT: this must be ReadWriteMany (RWX). The orchestrator pod WRITES here (rendered
+# audio, station.db, status.json) while the liquidsoap pod READS from the same volume at the
+# same time, from a different node potentially. Most default cloud StorageClasses (EBS gp3,
+# GCE PD, Azure Disk) are ReadWriteOnce and will NOT work here — you need an RWX-capable class:
+# AWS EFS (efs-csi-driver), GCP Filestore (filestore-csi-driver), Azure Files, or an in-cluster
+# NFS server. Set storageClassName below to whatever RWX class your cluster provides.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-rj-data
+  namespace: ai-rj
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: CHANGE-ME-to-an-RWX-storage-class   # e.g. "efs-sc", "filestore-sc", "azurefile"
+  resources:
+    requests:
+      storage: 20Gi   # music library + rendered/cache/tmp segments + station.db; size to your library

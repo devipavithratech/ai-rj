@@ -1,0 +1,13 @@
+# Trivia corpus (ENG-057). Only verified, evergreen facts. "on_this_day" is keyed MM-DD.
+# Each entry is aired verbatim as a fact (it becomes an allowed fact in the script context).
+general:
+  - "The first radio broadcast of music and speech was made by Reginald Fessenden in 1906."
+  - "FM radio was invented by Edwin Howard Armstrong in the 1930s."
+  - "Radio waves travel at the speed of light."
+  - "Chennai's Marina Beach is one of the longest urban beaches in the world."
+on_this_day:
+  "01-15": ["Wikipedia was launched on this day in 2001."]
+  "07-23": ["Radio broadcasting in India began on this day in 1927 with the Indian Broadcasting Company in Bombay."]
+  "11-13": ["World Kindness Day is celebrated on this day."]
+  "02-13": ["World Radio Day is celebrated on this day."]
+  "06-21": ["World Music Day, Fête de la Musique, is celebrated on this day."]

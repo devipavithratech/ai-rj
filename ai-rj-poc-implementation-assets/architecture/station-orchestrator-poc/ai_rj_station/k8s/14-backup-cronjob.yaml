@@ -1,0 +1,62 @@
+# Daily backup (ENG-101): scripts/backup.sh (from the generated ai-rj-scripts ConfigMap) dumps
+# Postgres, takes a pg_basebackup base for point-in-time recovery (PG_BASEBACKUP=auto; WAL is archived
+# by the postgres StatefulSet, see 10-postgres.yaml) and archives content + media into the ai-rj-backups
+# volume, keeping RETENTION_DAYS.
+# Set BACKUP_S3_URI (with an image that has aws or mc) for an off-site copy; otherwise snapshot
+# the ai-rj-backups volume off-site. Restore: docs/runbooks/restore.md.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-rj-backups
+  namespace: ai-rj
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 50Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ai-rj-backup
+  namespace: ai-rj
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels: {app: ai-rj-backup}
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: postgres:16          # pg_dump matching the server major version
+              command: ["sh", "/scripts/backup.sh"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom: {secretKeyRef: {name: ai-rj-secrets, key: DATABASE_URL}}
+                - {name: BACKUP_DIR, value: /backups}
+                - {name: DATA_DIR, value: /data}
+                - {name: CONTENT_DIR, value: /data/content}
+                - {name: RETENTION_DAYS, value: "14"}
+                - {name: BACKUP_S3_URI, value: ""}
+                - {name: PG_BASEBACKUP, value: "auto"}      # "1" = fail the job when the base backup fails
+              volumeMounts:
+                - {name: scripts, mountPath: /scripts}
+                - {name: data, mountPath: /data, readOnly: true}
+                - {name: backups, mountPath: /backups}
+              resources:
+                requests: {cpu: "100m", memory: "128Mi"}
+                limits: {cpu: "1", memory: "512Mi"}
+          volumes:
+            - name: scripts
+              configMap: {name: ai-rj-scripts}
+            - name: data
+              persistentVolumeClaim: {claimName: ai-rj-data}
+            - name: backups
+              persistentVolumeClaim: {claimName: ai-rj-backups}

@@ -1,0 +1,24 @@
+numpy>=1.24
+pyyaml>=6.0          # editable station content (programs, personas, voices, clocks, guardrail lists)
+anthropic>=1.0       # LLM script writer (used when ANTHROPIC_API_KEY is set, LLM=anthropic/auto)
+edge-tts>=6.1        # neural TTS voices (needs internet); espeak-ng is the offline fallback
+
+# State store (ENG-003/020): SQLite by default, PostgreSQL via DATABASE_URL=postgresql+psycopg://...
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.1
+
+# ADK + MCP + RAG agent path (only needed when LLM=adk — see orchestrator/adk/)
+google-adk>=2.10.0
+mcp>=2.2.0
+anyio>=4.15            # used to run the MCP servers' stdio loop
+pydantic>=2.0           # dj_agent/break_agent structured output schemas
+
+# Optional: librosa (alternative BPM backend in audio/analysis.py), matplotlib (QA spectrograms),
+# faster-whisper (voice-note ASR), spacy (NER for guardrails.factcheck, RJ_NER=spacy).
+
+# Optional features: imported lazily, so the station runs without them (installed in the images so the
+# switches below work without a rebuild).
+arq>=0.26              # optional: RENDER_MODE=queue (Redis render queue + `python worker.py`, ENG-003)
+boto3>=1.34            # optional: STORAGE_BACKEND=s3 (S3/MinIO media storage, ENG-098)
+sentry-sdk>=2.0        # optional: error tracking when SENTRY_DSN is set (ENG-063, error_tracking.py)

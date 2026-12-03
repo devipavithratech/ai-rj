@@ -1,0 +1,202 @@
+# Tamil / Tanglish golden set (AIRJ-132): 20 program-talk contexts for ops/tamil_eval.py.
+# Each case is a script CONTEXT (the same keys the station passes to the writer) plus what a reviewer
+# should listen for. Names in Latin script (songs, artists, programs) are copied by the writer as-is.
+# Run: python ops/tamil_eval.py --out data/tamil_eval.html            (writer + voice as configured)
+#      python ops/tamil_eval.py --llm template --no-audio            (offline, no API calls)
+defaults:
+  station_name: AI-RJ Radio
+  max_words: 45
+cases:
+  - id: intro_evening_tamil
+    kind: program_intro
+    language_style: tamil
+    program: {name: மாலை மெட்டுகள், host: Nila}
+    persona_name: Nila
+    daypart: evening
+    local_time: "7:00 PM"
+    listen_for: warm greeting, program name, spoken Tamil (not formal)
+
+  - id: intro_morning_tamil
+    kind: program_intro
+    language_style: tamil
+    program: {name: Kaalai Kadhambam, host: Arjun}
+    persona_name: Arjun
+    daypart: morning
+    local_time: "6:30 AM"
+    weather: "28°C, clear sky"
+    listen_for: "time read as காலை ஆறு முப்பது; temperature in Tamil words"
+
+  - id: intro_night_tamil
+    kind: program_intro
+    language_style: tamil
+    program: {name: Kadhal Nila, host: RJ Nila}
+    persona_name: Nila
+    daypart: night
+    local_time: "10:00 PM"
+    listen_for: calm late-night tone; RJ said as ஆர்.ஜே
+
+  - id: intro_afternoon_tanglish
+    kind: program_intro
+    language_style: tanglish
+    program: {name: Chinnanjiru Kiliye, host: Usha}
+    persona_name: Usha
+    daypart: afternoon
+    local_time: "2:00 PM"
+    listen_for: natural Tamil + English mix, English words pronounced as English
+
+  - id: intro_evening_tanglish
+    kind: program_intro
+    language_style: tanglish
+    program: {name: Retro Rewind, host: Arjun}
+    persona_name: Arjun
+    daypart: evening
+    local_time: "6:00 PM"
+    listen_for: energetic, Tamil words in Tamil script
+
+  - id: link_harris_tamil
+    kind: program_link
+    language_style: tamil
+    program: {name: மாலை மெட்டுகள், host: Nila}
+    persona_name: Nila
+    daypart: evening
+    local_time: "7:20 PM"
+    prev_track: {title: Nenjukkul Peidhidum, artist: Harris Jayaraj}
+    listen_for: song title and Harris Jayaraj pronounced right (lexicon)
+
+  - id: link_arr_tamil
+    kind: program_link
+    language_style: tamil
+    program: {name: Kadhal Nila, host: RJ Nila}
+    persona_name: Nila
+    daypart: night
+    local_time: "10:40 PM"
+    prev_track: {title: Munbe Vaa, artist: A.R. Rahman}
+    listen_for: A.R. Rahman said as ஏ.ஆர். ரஹ்மான்
+
+  - id: link_ilaiyaraaja_tamil
+    kind: program_link
+    language_style: tamil
+    program: {name: Retro Rewind, host: Arjun}
+    persona_name: Arjun
+    daypart: evening
+    local_time: "6:45 PM"
+    prev_track: {title: Ilaya Nila, artist: Ilaiyaraaja}
+    listen_for: Ilaiyaraaja pronounced right; no invented film or year
+
+  - id: link_anirudh_tanglish
+    kind: program_link
+    language_style: tanglish
+    program: {name: Chinnanjiru Kiliye, host: Usha}
+    persona_name: Usha
+    daypart: afternoon
+    local_time: "3:15 PM"
+    prev_track: {title: Why This Kolaveri Di, artist: Anirudh Ravichander}
+    listen_for: song title kept in English; Tanglish flow
+
+  - id: link_yuvan_tanglish
+    kind: program_link
+    language_style: tanglish
+    program: {name: Retro Rewind, host: Arjun}
+    persona_name: Arjun
+    daypart: night
+    local_time: "9:05 PM"
+    prev_track: {title: Kadhal Valarthen, artist: Yuvan Shankar Raja}
+    listen_for: "9:05 PM read as இரவு ஒன்பது மணி ஐந்து நிமிடம் if mentioned"
+
+  - id: link_sid_tamil
+    kind: program_link
+    language_style: tamil
+    program: {name: மாலை மெட்டுகள், host: Nila}
+    persona_name: Nila
+    daypart: evening
+    local_time: "8:10 PM"
+    prev_track: {title: Kannaana Kanney, artist: Sid Sriram}
+    listen_for: Sid Sriram pronounced right
+
+  - id: link_frequency_tamil
+    kind: program_link
+    language_style: tamil
+    program: {name: Kaalai Kadhambam, host: Arjun}
+    persona_name: Arjun
+    daypart: morning
+    local_time: "8:30 AM"
+    prev_track: {title: Vaathi Coming, artist: Anirudh Ravichander}
+    script_guidance: "Remind listeners they are tuned to 98.3 FM and can send requests on WhatsApp."
+    listen_for: "98.3 FM read as தொண்ணூற்றி எட்டு புள்ளி மூன்று எஃப்.எம்"
+
+  - id: link_request_tanglish
+    kind: program_link
+    language_style: tanglish
+    program: {name: Chinnanjiru Kiliye, host: Usha}
+    persona_name: Usha
+    daypart: afternoon
+    local_time: "4:00 PM"
+    prev_track: {title: Pachai Nirame, artist: A.R. Rahman}
+    script_guidance: "Ask listeners which song they want next."
+    listen_for: a small question to listeners
+
+  - id: outro_evening_tamil
+    kind: program_outro
+    language_style: tamil
+    program: {name: மாலை மெட்டுகள், host: Nila}
+    persona_name: Nila
+    daypart: evening
+    local_time: "8:55 PM"
+    listen_for: thanks + see you tomorrow; no digits
+
+  - id: outro_night_tamil
+    kind: program_outro
+    language_style: tamil
+    program: {name: Kadhal Nila, host: RJ Nila}
+    persona_name: Nila
+    daypart: night
+    local_time: "11:58 PM"
+    listen_for: gentle good-night
+
+  - id: outro_morning_tamil
+    kind: program_outro
+    language_style: tamil
+    program: {name: Kaalai Kadhambam, host: Arjun}
+    persona_name: Arjun
+    daypart: morning
+    local_time: "9:58 AM"
+    script_guidance: "Tell listeners the next program starts at 10:00 AM."
+    listen_for: "10:00 AM read as காலை பத்து மணி"
+
+  - id: outro_afternoon_tanglish
+    kind: program_outro
+    language_style: tanglish
+    program: {name: Chinnanjiru Kiliye, host: Usha}
+    persona_name: Usha
+    daypart: afternoon
+    local_time: "4:58 PM"
+    listen_for: Tanglish sign-off, at least 40 % Tamil letters
+
+  - id: outro_retro_tanglish
+    kind: program_outro
+    language_style: tanglish
+    program: {name: Retro Rewind, host: Arjun}
+    persona_name: Arjun
+    daypart: night
+    local_time: "9:58 PM"
+    listen_for: energetic sign-off
+
+  - id: talk_festival_tamil
+    kind: program_talk
+    language_style: tamil
+    program: {name: Kaalai Kadhambam, host: Arjun}
+    persona_name: Arjun
+    daypart: morning
+    local_time: "7:30 AM"
+    script_guidance: "Wish listeners a happy Pongal on 15 January and ask how they are celebrating."
+    listen_for: "date read as ஜனவரி பதினைந்தாம் தேதி"
+
+  - id: talk_weather_tanglish
+    kind: program_talk
+    language_style: tanglish
+    program: {name: Chinnanjiru Kiliye, host: Usha}
+    persona_name: Usha
+    daypart: afternoon
+    local_time: "1:30 PM"
+    weather: "34°C, humid, 70% chance of rain"
+    listen_for: temperature and percentage in Tamil words

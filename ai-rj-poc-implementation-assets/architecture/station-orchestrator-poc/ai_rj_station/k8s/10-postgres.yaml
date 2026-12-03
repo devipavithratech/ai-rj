@@ -1,0 +1,107 @@
+# Postgres 16 + pgvector for station data (ENG-142, ENG-103). Single instance on a ReadWriteOnce volume
+# (block storage is right for a database; unlike /data it is NOT shared). For production prefer a
+# managed database (RDS / Cloud SQL / Azure Database) or an operator (CloudNativePG) with WAL
+# archiving to object storage: see docs/runbooks/restore.md.
+#
+# PITR (ENG-101): continuous WAL archiving into the `walarchive` volume + nightly pg_basebackup by the
+# ai-rj-backup CronJob (replication connection allowed by the pg_hba below). Restore drill:
+#   kubectl -n ai-rj scale statefulset/postgres --replicas=0
+#   run scripts/restore.sh <backup> --db --target-time '<T>' --yes in a pod that mounts pgdata-postgres-0
+#   (PGDATA=/var/lib/postgresql/data/pgdata), walarchive-postgres-0 (at /wal-archive) and ai-rj-backups,
+#   then scale back to 1: Postgres replays WAL to T and promotes.
+# WAL pruning: the backup CronJob cannot mount the RWO walarchive volume, so prune from the pod:
+#   kubectl -n ai-rj exec postgres-0 -- pg_archivecleanup /wal-archive <base/WAL_START of the oldest backup>
+# Upgrading an existing cluster: volumeClaimTemplates are immutable, so re-create the StatefulSet
+# keeping its pod/PVC: `kubectl -n ai-rj delete statefulset postgres --cascade=orphan && kubectl apply -k k8s/`.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-hba
+  namespace: ai-rj
+data:
+  pg_hba.conf: |
+    local   all             all                                     trust
+    host    all             all             127.0.0.1/32            trust
+    host    all             all             ::1/128                 trust
+    local   replication     all                                     trust
+    host    replication     all             127.0.0.1/32            trust
+    host    replication     all             ::1/128                 trust
+    host    replication     all             all                     scram-sha-256
+    host    all             all             all                     scram-sha-256
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: ai-rj
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: {app: postgres}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      containers:
+        - name: postgres
+          image: pgvector/pgvector:pg16      # postgres:16 + pgvector; same data format as postgres:16
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /wal-archive && chown postgres:postgres /wal-archive && chmod 700 /wal-archive
+              exec docker-entrypoint.sh postgres \
+                -c hba_file=/etc/postgresql/hba/pg_hba.conf \
+                -c wal_level=replica -c archive_mode=on -c archive_timeout=300 \
+                -c 'archive_command=test ! -f /wal-archive/%f && cp %p /wal-archive/%f.tmp && mv /wal-archive/%f.tmp /wal-archive/%f' \
+                -c max_wal_senders=4
+          env:
+            - {name: POSTGRES_DB, value: airj}
+            - {name: POSTGRES_USER, value: airj}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: ai-rj-secrets, key: POSTGRES_PASSWORD}}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}   # volume root has lost+found
+          ports:
+            - {containerPort: 5432, name: postgres}
+          volumeMounts:
+            - {name: pgdata, mountPath: /var/lib/postgresql/data}
+            - {name: walarchive, mountPath: /wal-archive}
+            - {name: hba, mountPath: /etc/postgresql/hba, readOnly: true}
+          resources:
+            requests: {cpu: "100m", memory: "256Mi"}
+            limits: {cpu: "1", memory: "1Gi"}
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "airj", "-d", "airj"]}
+            periodSeconds: 10
+          livenessProbe:
+            exec: {command: ["pg_isready", "-U", "airj", "-d", "airj"]}
+            initialDelaySeconds: 30
+            periodSeconds: 20
+      volumes:
+        - name: hba
+          configMap: {name: postgres-hba}
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 10Gi
+    - metadata:
+        name: walarchive
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 20Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: ai-rj
+spec:
+  selector: {app: postgres}
+  ports:
+    - {name: postgres, port: 5432, targetPort: 5432}

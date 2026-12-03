@@ -1,0 +1,4 @@
+# Phrases that override blocklist hits inside them (band names, song titles, idioms we accept on air).
+# The checker also adds the current context's track titles/artists automatically.
+phrases: [The Cure, Highway to Hell, Hell's Kitchen, Hells Angels, Bat Out of Hell, Hell or High Water,
+          Hotel California, Scunthorpe, Damn Yankees, hello, shell, cure for boredom, Modi Nagar, Modinagar]

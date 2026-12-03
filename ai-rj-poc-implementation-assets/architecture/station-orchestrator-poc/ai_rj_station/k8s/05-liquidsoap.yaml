@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liquidsoap
+  namespace: ai-rj
+spec:
+  replicas: 1   # SINGLETON — see "Scaling & HA limitations" in DEPLOYMENT.md. Do not scale this.
+  strategy:     # The standby is a separate Deployment (15-liquidsoap-standby.yaml), not a replica.
+    type: Recreate   # never run two Liquidsoap instances pushing to the same Icecast mount at once
+  selector:
+    matchLabels: {app: liquidsoap}
+  template:
+    metadata:
+      labels: {app: liquidsoap}
+    spec:
+      initContainers:
+        # HLS output dir on the shared volume, writable by the image's non-root user.
+        - name: hls-dir
+          image: busybox:1.36
+          command: ["sh", "-c", "mkdir -p /data/hls && chmod 1777 /data/hls"]
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      containers:
+        - name: liquidsoap
+          image: savonet/liquidsoap:v2.2.4   # pinned: station.liq targets Liquidsoap 2.2
+          command: ["liquidsoap", "/etc/liquidsoap/station.liq"]
+          envFrom:
+            - configMapRef: {name: ai-rj-config}
+            - secretRef: {name: ai-rj-secrets}
+          volumeMounts:
+            - {name: script, mountPath: /etc/liquidsoap}
+            - {name: data, mountPath: /data, readOnly: true}   # music, safe, jingles, rendered items
+            - {name: data, mountPath: /hls, subPath: hls}      # HLS_DIR (served by web from the same PVC)
+          ports:
+            - {containerPort: 1234, name: telnet}   # internal only — see 07-networkpolicy.yaml
+            - {containerPort: 8005, name: harbor}   # live / client feed input (password protected)
+          resources:
+            requests: {cpu: "300m", memory: "256Mi"}   # MP3 + AAC + HLS encoders
+            limits: {cpu: "1500m", memory: "768Mi"}
+          readinessProbe:
+            tcpSocket: {port: 1234}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: 1234}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+      volumes:
+        - name: script
+          configMap: {name: ai-rj-liquidsoap-script}
+        - name: data
+          persistentVolumeClaim: {claimName: ai-rj-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: liquidsoap
+  namespace: ai-rj
+spec:
+  selector: {app: liquidsoap}
+  ports:
+    - {name: telnet, port: 1234, targetPort: 1234}
+    - {name: harbor, port: 8005, targetPort: 8005}
+# To accept a remote studio / client feed from outside the cluster, expose ONLY port 8005 with a
+# separate Service of type LoadBalancer restricted by loadBalancerSourceRanges (never 1234).

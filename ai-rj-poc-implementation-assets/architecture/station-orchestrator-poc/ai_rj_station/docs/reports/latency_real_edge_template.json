@@ -1,0 +1,76 @@
+{
+  "generated": "2026-10-08T11:05:33",
+  "host": "DeviPavithra-R",
+  "python": "3.10.8",
+  "session": {
+    "vendors": {
+      "asr": "SIMULATED (250 ms fixed delay, no ASR vendor)",
+      "llm": "template-stream",
+      "tts": "stream:edge-native+keepalive",
+      "llm_model": null,
+      "replies": [
+        "Thanks for calling, Priya!",
+        "Lovely to have you on the show.",
+        "Stay tuned, there is more music coming right up.",
+        "Thanks for calling, Ravi!",
+        "Lovely to have you on the show.",
+        "Stay tuned, there is more music coming right up.",
+        "Thanks for calling, Kavya!",
+        "Lovely to have you on the show.",
+        "Stay tuned, there is more music coming right up.",
+        "Thanks for calling, Arun!",
+        "Lovely to have you on the show.",
+        "Stay tuned, there is more music coming right up."
+      ]
+    },
+    "report": {
+      "turns": 10,
+      "stages": {
+        "asr": {
+          "n": 10,
+          "p50_ms": 257.9,
+          "p95_ms": 264.0,
+          "budget_ms": 500,
+          "within_budget": true
+        },
+        "llm_ttft": {
+          "n": 10,
+          "p50_ms": 1.6,
+          "p95_ms": 2.0,
+          "budget_ms": 700,
+          "within_budget": true
+        },
+        "chunker": {
+          "n": 10,
+          "p50_ms": 0.2,
+          "p95_ms": 0.3,
+          "budget_ms": 300,
+          "within_budget": true
+        },
+        "tts_first_audio": {
+          "n": 10,
+          "p50_ms": 285.1,
+          "p95_ms": 545.1,
+          "budget_ms": 400,
+          "within_budget": false
+        },
+        "playout": {
+          "n": 10,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "budget_ms": 100,
+          "within_budget": true
+        },
+        "voice_to_voice": {
+          "n": 10,
+          "p50_ms": 840.4,
+          "p95_ms": 1108.8,
+          "budget_ms": 1500,
+          "within_budget": true
+        }
+      },
+      "vad_hangover_ms": 300,
+      "pass": true
+    }
+  }
+}

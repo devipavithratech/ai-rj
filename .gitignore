@@ -1,0 +1,67 @@
+# ==============================================================================
+# Arffy AI-RJ / AI Multi-Agent Boilerplate .gitignore
+# ==============================================================================
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment configurations & secrets
+.env
+.env.local
+configs/local.env 
+k8s/02-secret.yaml
+
+# Runtime tracking & process logs
+scripts/.run/logs/*
+scripts/.run/pids/*
+!scripts/.run/.gitkeep
+!scripts/.run/pids/.gitkeep
+!scripts/.run/logs/.gitkeep
+
+# Audio / Playout runtime temporary caches
+**/data/rendered/*
+**/data/cache/*
+**/data/tmp/*
+**/data/station.db
+**/data/status.json
+**/data/requests.jsonl
+**/out/
+!**/data/safe/*
+!**/data/music/*
+
+# Editor / IDE artifacts
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+
+# Node / React web app
+node_modules/

@@ -1,0 +1,66 @@
+# Prometheus for the compose `ops` profile (ENG-063). In k8s use kube-prometheus-stack and load
+# alerts.yml as a PrometheusRule (see docs/runbooks/README.md).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    station: ai-rj
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # API (Agent E) exposes the station metrics, incl. values derived from status.json.
+  - job_name: api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8080"]
+
+  # Listener probe results (ops/probe/probe_push.py). honor_labels keeps job="listener_probe".
+  - job_name: pushgateway
+    honor_labels: true
+    static_configs:
+      - targets: ["pushgateway:9091"]
+
+  # Liquidsoap has no HTTP surface in the pinned image: check that its telnet port accepts.
+  - job_name: blackbox_liquidsoap
+    metrics_path: /probe
+    params: {module: [tcp_connect]}
+    static_configs:
+      - targets: ["liquidsoap:1234"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # Icecast status page (mount list) and the web edge.
+  - job_name: blackbox_http
+    metrics_path: /probe
+    params: {module: [http_2xx]}
+    static_configs:
+      - targets:
+          - http://icecast:8000/status-json.xsl
+          - http://web:80/healthz
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: ["alertmanager:9093"]

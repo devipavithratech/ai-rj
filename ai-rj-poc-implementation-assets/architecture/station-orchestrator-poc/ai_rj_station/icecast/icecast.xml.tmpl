@@ -1,0 +1,77 @@
+<icecast>
+  <limits>
+    <clients>${ICECAST_MAX_CLIENTS}</clients>
+    <sources>8</sources>   <!-- live.mp3, live.aac, standby.mp3, standby.aac + headroom -->
+    <queue-size>524288</queue-size>
+    <client-timeout>30</client-timeout>
+    <header-timeout>15</header-timeout>
+    <source-timeout>10</source-timeout>
+    <burst-on-connect>1</burst-on-connect>
+    <burst-size>65535</burst-size>
+  </limits>
+  <authentication>
+    <source-password>${ICECAST_SOURCE_PASSWORD}</source-password>
+    <relay-password>${ICECAST_RELAY_PASSWORD}</relay-password>
+    <admin-user>admin</admin-user>
+    <admin-password>${ICECAST_ADMIN_PASSWORD}</admin-password>
+  </authentication>
+  <hostname>${ICECAST_HOSTNAME}</hostname>
+  <location>Earth</location>
+  <admin>admin@localhost</admin>
+  <!-- Directory (YP) listing, ENG-095. Off by default: entrypoint.sh renders ICECAST_DIRECTORY_BLOCK
+       to an empty string unless ICECAST_YP=1, then one <directory> per URL in ICECAST_YP_URLS.
+       The live mounts carry <public> = ICECAST_PUBLIC (1 only when YP is on) and the
+       station metadata below, so directories show the same name/genre/description everywhere. -->
+${ICECAST_DIRECTORY_BLOCK}
+  <listen-socket>
+    <port>8000</port>
+  </listen-socket>
+  <http-headers>
+    <header name="Access-Control-Allow-Origin" value="*" />
+    <header name="Access-Control-Allow-Headers" value="Origin, Accept, X-Requested-With, Content-Type" />
+    <header name="Access-Control-Allow-Methods" value="GET, OPTIONS, HEAD" />
+  </http-headers>
+  <!-- Active/standby playout (ENG-097): when the primary Liquidsoap drops its mount, listeners
+       are moved to the standby's mount, and back (fallback-override) when the primary returns.
+       Both mounts of a pair must use the same codec/samplerate. -->
+  <mount type="normal">
+    <mount-name>/live.mp3</mount-name>
+    <fallback-mount>/standby.mp3</fallback-mount>
+    <fallback-override>1</fallback-override>
+    <public>${ICECAST_PUBLIC}</public>
+    <stream-name>${ICECAST_STREAM_NAME}</stream-name>
+    <stream-description>${ICECAST_STREAM_DESCRIPTION}</stream-description>
+    <stream-url>${ICECAST_STREAM_URL}</stream-url>
+    <genre>${ICECAST_STREAM_GENRE}</genre>
+  </mount>
+  <mount type="normal">
+    <mount-name>/live.aac</mount-name>
+    <fallback-mount>/standby.aac</fallback-mount>
+    <fallback-override>1</fallback-override>
+    <public>${ICECAST_PUBLIC}</public>
+    <stream-name>${ICECAST_STREAM_NAME}</stream-name>
+    <stream-description>${ICECAST_STREAM_DESCRIPTION}</stream-description>
+    <stream-url>${ICECAST_STREAM_URL}</stream-url>
+    <genre>${ICECAST_STREAM_GENRE}</genre>
+  </mount>
+  <fileserve>1</fileserve>
+  <paths>
+    <basedir>/usr/share/icecast2</basedir>
+    <logdir>${ICECAST_LOGDIR}</logdir>
+    <webroot>/usr/share/icecast2/web</webroot>
+    <adminroot>/usr/share/icecast2/admin</adminroot>
+    <alias source="/" destination="/status.xsl"/>
+  </paths>
+  <logging>
+    <accesslog>access.log</accesslog>
+    <errorlog>-</errorlog>
+    <loglevel>3</loglevel>
+  </logging>
+  <security>
+    <chroot>0</chroot>
+    <changeowner>
+      <user>icecast2</user>
+      <group>icecast</group>
+    </changeowner>
+  </security>
+</icecast>

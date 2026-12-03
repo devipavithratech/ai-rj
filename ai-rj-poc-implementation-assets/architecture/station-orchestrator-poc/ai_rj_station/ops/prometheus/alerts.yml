@@ -1,0 +1,170 @@
+# AI-RJ alert rules (ENG-064). Thresholds follow the engineering plan (Plan §11.3).
+# Where every metric comes from (a rule over a missing metric never fires, so keep this list true):
+#   airj_*, moderation_reject_rate, {llm,tts}_{latency_p95,error_rate}   api/api_metrics.py (/metrics on
+#       the API: status.json from the orchestrator incl. orchestrator/call_stats.py, plus the DB)
+#   probe_*, silence_seconds_on_stream, loudness_lufs_*, stream_bitrate_out   ops/probe/probe_push.py via
+#       the Pushgateway (job="listener_probe"; the compose `probe` service records 55 s of every minute)
+#   probe_success{job="blackbox_*"}, up                                  blackbox exporter / Prometheus
+# Every rule was fired in a staged test on 2026-10-09 (docs/reports/live_verification_round2_2026-10-09.md).
+# `promtool check rules` runs in ops/check_configs.sh. severity=critical pages on-call (alertmanager.yml).
+groups:
+  - name: ai-rj-on-air
+    rules:
+      - alert: AIRJTakeoverActive
+        # AIRJ-127: the human RJ went missing (stream unreachable/silent, no RJ talk, no RJ at the start) or
+        # someone pressed "Emergency: hand over to AI"; the AI RJ is holding the program (api/api_metrics.py).
+        expr: airj_takeover_active == 1
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "AI RJ has taken over from the human RJ"
+          runbook: docs/runbooks/takeover.md
+      - alert: ListenerProbeFailed
+        # Pushgateway result from ops/probe/probe_push.py, or probe.json as surfaced by the API.
+        expr: probe_success{job="listener_probe"} == 0 or airj_probe_last_ok == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Public stream unreachable or silent (external listener probe)"
+          runbook: docs/runbooks/dead-air.md
+      - alert: ListenerProbeStale
+        expr: time() - probe_last_run_timestamp_seconds{job="listener_probe"} > 900
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Listener probe has not reported for 15 min (is the probe itself down?)"
+          runbook: docs/runbooks/on-call.md
+      - alert: SilenceOnStream
+        # Longest silence (< -50 dBFS) the listener probe heard in its last recording. The blank
+        # detector hands over after BLANK_MAX_S (5 s), so a drill shows 5-6.5 s here.
+        expr: max(silence_seconds_on_stream{job="listener_probe"}) > 5
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 5 s of silence on air"
+          runbook: docs/runbooks/dead-air.md
+      - alert: EmergencyJingleOnAir
+        # The API counts station.liq's /internal/now-playing posts as airj_now_playing_total{rj_kind=...};
+        # the emergency/safe/live series are exported at 0 from API start so increase() sees the first one.
+        expr: increase(airj_now_playing_total{rj_kind="emergency"}[10m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Liquidsoap blank detector switched to the emergency rotation"
+          runbook: docs/runbooks/dead-air.md
+      - alert: IcecastDown
+        expr: probe_success{job="blackbox_http", instance=~".*icecast.*"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Icecast status page not answering"
+          runbook: docs/runbooks/dead-air.md
+      - alert: LiquidsoapUnreachable
+        # blackbox TCP check of the telnet port, or the orchestrator's own view (status.json via the API)
+        expr: probe_success{job="blackbox_liquidsoap"} == 0 or airj_liquidsoap_reachable == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Liquidsoap control port unreachable"
+          runbook: docs/runbooks/failover.md
+
+  - name: ai-rj-pipeline
+    rules:
+      - alert: LowBufferWarning
+        expr: airj_buffered_seconds < 180
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Look-ahead buffer below 3 min ({{ $value | humanize }} s)"
+          runbook: docs/runbooks/dead-air.md
+      - alert: LowBufferCritical
+        expr: airj_buffered_seconds < 60
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Look-ahead buffer below 60 s: safe playlist imminent"
+          runbook: docs/runbooks/safe-mode.md
+      - alert: OrchestratorStale
+        expr: airj_status_age_seconds > 120
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Orchestrator loop stuck (status.json {{ $value | humanize }} s old)"
+          runbook: docs/runbooks/dead-air.md
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "API not scrapeable (admin + player metadata affected; audio is not)"
+          runbook: docs/runbooks/on-call.md
+      - alert: RenderErrorRate
+        # errors counts render/tick failures; segments_rendered counts successes
+        # sum() on both sides: the per-kind counters and the error counter carry different labels
+        expr: sum(rate(airj_errors_total[10m])) / (sum(rate(airj_errors_total[10m])) + sum(rate(airj_segments_rendered_total[10m]))) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 5% of segment renders failing"
+          runbook: docs/runbooks/on-call.md
+      - alert: TemplateFallbackRate
+        expr: sum(rate(airj_template_fallbacks_total[30m])) / sum(rate(airj_segments_rendered_total[30m])) > 0.2
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 20% of RJ scripts fell back to the offline template (LLM down or rejected)"
+          runbook: docs/runbooks/on-call.md
+      - alert: TTSErrorRate
+        expr: max(tts_error_rate) > 0.05      # failed engine attempts / calls, last 15 min
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "TTS error rate above 5%", runbook: docs/runbooks/on-call.md}
+      - alert: LLMErrorRate
+        expr: max(llm_error_rate) > 0.05      # failed generate() attempts / attempts, last 15 min
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "LLM error rate above 5%", runbook: docs/runbooks/on-call.md}
+      - alert: TTSLatencyHigh
+        expr: max(tts_latency_p95) > 10       # seconds, last 15 min
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "TTS p95 latency above 10 s", runbook: docs/runbooks/on-call.md}
+      - alert: LLMLatencyHigh
+        expr: max(llm_latency_p95) > 10       # seconds, last 15 min
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "LLM p95 latency above 10 s", runbook: docs/runbooks/on-call.md}
+      - alert: ModerationRejectSpike
+        # 1-hour flagged share per side (listener|script) vs. its own average over the last day
+        expr: moderation_reject_rate{window="1h"} > 0.1 and moderation_reject_rate{window="1h"} > 2 * avg_over_time(moderation_reject_rate{window="1h"}[1d])
+        for: 15m
+        labels: {severity: warning}
+        annotations: {summary: "Moderation rejects doubled vs. the daily average (prompt/persona regression?)", runbook: docs/runbooks/on-call.md}
+      - alert: LoudnessDrift
+        # median momentary (400 ms) loudness of the probe's last recording of the public stream
+        expr: loudness_lufs_momentary{job="listener_probe"} < -20 or loudness_lufs_momentary{job="listener_probe"} > -12
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "On-air loudness outside -20..-12 LUFS", runbook: docs/runbooks/on-call.md}
+
+  - name: ai-rj-safety
+    rules:
+      - alert: EscalationOpen
+        # The API counts open sensitive-message escalations (self-harm, abuse, emergency, threat).
+        expr: airj_escalations_open > 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $value }} sensitive listener escalation(s) waiting for a human", runbook: docs/runbooks/on-call.md}
+      - alert: DatabaseUnavailable
+        expr: airj_store_up == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "API cannot read the database (requests/review/analytics affected; audio is not)", runbook: docs/runbooks/restore.md}
+
+  # The plan's metric names (Plan §11.3 / ENG-063) for dashboards and ad-hoc queries; the alerts above
+  # use the source series directly.
+  - name: ai-rj-plan-names
+    rules:
+      - record: queue_buffer_seconds
+        expr: max(airj_buffered_seconds)
+      - record: listeners_current
+        expr: sum(airj_listeners)

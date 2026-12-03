@@ -1,0 +1,13 @@
+# English word/topic blocklist (ENG-052). Matching is case-insensitive, on word boundaries, after NFKC,
+# zero-width removal, homoglyph folding, leetspeak (sh1t) and letter-spacing (s h i t) normalisation.
+# A trailing * matches any word ending (fuck* -> fucking). Phrases are allowed.
+# Category "politics" routes the segment to the neutral template; every other category -> regenerate.
+language: en
+categories:
+  profanity: [fuck*, motherfuck*, shit, shits, shitty, bullshit, damn, damned, goddamn, hell, bastard*, bitch*,
+              asshole*, arsehole*, dickhead*, wanker*, cunt*, prick, slut*, whore*, piss, pissed off, crap]
+  slurs: [nigger*, nigga*, faggot*, fag, retard, retarded, chink*, tranny, spastic]
+  sexual: [porn*, blowjob*, handjob*, nude pics, nudes, sex video*, horny]
+  politics: [election, elections, vote for, voting for, prime minister, chief minister, political party,
+             manifesto, ballot, parliament, lok sabha, rajya sabha, assembly polls, bypoll*]
+  advice: [cure, cures, invest, investment, investments, stock tip*, guaranteed returns, crypto tip*]

@@ -1,0 +1,18 @@
+# Night: fewer interruptions, calmer energy (see selector energy curve), dedications welcome.
+id: night
+name: Night
+slots:
+  - {kind: station_id}
+  - {kind: disclosure, when: {every_n_hours: 2}}
+  - {kind: link, category: B}
+  - {kind: plain, category: C}
+  - {kind: plain, category: B}
+  - {kind: dedication, when: {has_dedication: true}}
+  - {kind: plain, category: C}
+  - {kind: back_announce}
+  - {kind: plain, category: B}
+  - {kind: jingle}
+  - {kind: link, category: C}
+  - {kind: plain, category: B}
+  - {kind: promo, id: house_requests}
+  - {kind: plain, category: C}

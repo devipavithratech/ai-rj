@@ -1,0 +1,22 @@
+# Tamil pronunciation lexicon (AIRJ-132): written form -> how the Tamil voice should say it, in Tamil script.
+# Used by the Tamil voices in voices.yaml (lexicon: ta) and applied before the Tamil text normaliser
+# (tts/normalize_ta.py), so names here win over its generic rules. Edit in the admin Content tab
+# (Pronunciation) or here; the station reloads it within a few seconds.
+# Whole words / phrases only, case-sensitive. Longest match wins.
+AI-RJ Radio: "ஏ.ஐ ஆர்.ஜே ரேடியோ"
+AI-RJ: "ஏ.ஐ ஆர்.ஜே"
+AI RJ: "ஏ.ஐ ஆர்.ஜே"
+Arffy: "ஆர்ஃபி"
+RJ Nila: "ஆர்.ஜே நிலா"
+RJ Arjun: "ஆர்.ஜே அர்ஜுன்"
+Nila: "நிலா"
+Arjun: "அர்ஜுன்"
+Chennai: "சென்னை"
+Anirudh: "அனிருத்"
+Anirudh Ravichander: "அனிருத் ரவிச்சந்தர்"
+A.R. Rahman: "ஏ.ஆர். ரஹ்மான்"
+AR Rahman: "ஏ.ஆர். ரஹ்மான்"
+Ilaiyaraaja: "இளையராஜா"
+Yuvan Shankar Raja: "யுவன் ஷங்கர் ராஜா"
+Harris Jayaraj: "ஹாரிஸ் ஜெயராஜ்"
+Sid Sriram: "சித் ஸ்ரீராம்"

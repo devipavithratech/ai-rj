@@ -1,0 +1,12 @@
+# Voice rights and consent records (ENG-112). A custom/cloned voice profile is only usable when its
+# consent_id matches a record here that has not expired. Keep the signed document itself outside git
+# (document_ref points to where it is stored).
+consents: []
+# Example:
+#  - id: consent-2026-001
+#    subject: "Voice talent full name"
+#    scope: "Synthetic voice for AI-RJ Radio on-air programs and promos"
+#    document_ref: "legal-drive://voice-consents/2026-001.pdf"
+#    granted_by: "Voice talent"
+#    granted_on: 2026-10-01
+#    expires: 2027-10-01

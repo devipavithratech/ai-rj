@@ -1,0 +1,57 @@
+# Hot-standby playout (ENG-097). Same script with PLAYOUT_ROLE=standby: its own safe playlist and
+# emergency jingles, no harbor, no API posts, no HLS, pushing /standby.mp3 and /standby.aac.
+# Icecast (icecast.xml.tmpl) moves listeners of /live.* onto the standby mount as soon as the
+# primary's source connection drops, and back when it returns (fallback-override): failover in
+# seconds, no DNS involved. Preferably scheduled on a different node than the primary.
+# Honest limits: it does not mirror the orchestrator queue (listeners hear safe music, not the AI
+# programme, until the primary is back) and Icecast itself remains a single point of failure
+# (mitigated by HLS via CDN, see 08-ingress.yaml). Details: docs/runbooks/failover.md.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liquidsoap-standby
+  namespace: ai-rj
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: liquidsoap-standby}
+  template:
+    metadata:
+      labels: {app: liquidsoap-standby}
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector: {matchLabels: {app: liquidsoap}}
+                topologyKey: kubernetes.io/hostname
+      containers:
+        - name: liquidsoap
+          image: savonet/liquidsoap:v2.2.4
+          command: ["liquidsoap", "/etc/liquidsoap/station.liq"]
+          envFrom:
+            - configMapRef: {name: ai-rj-config}
+            - secretRef: {name: ai-rj-secrets}
+          env:
+            - {name: PLAYOUT_ROLE, value: standby}
+            - {name: NOW_PLAYING_URL, value: ""}
+            - {name: HLS_DIR, value: ""}
+            - {name: HARBOR_ENABLED, value: "false"}
+          volumeMounts:
+            - {name: script, mountPath: /etc/liquidsoap}
+            - {name: data, mountPath: /data, readOnly: true}
+          resources:
+            requests: {cpu: "150m", memory: "192Mi"}
+            limits: {cpu: "1", memory: "512Mi"}
+          livenessProbe:
+            tcpSocket: {port: 1234}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+      volumes:
+        - name: script
+          configMap: {name: ai-rj-liquidsoap-script}
+        - name: data
+          persistentVolumeClaim: {claimName: ai-rj-data}

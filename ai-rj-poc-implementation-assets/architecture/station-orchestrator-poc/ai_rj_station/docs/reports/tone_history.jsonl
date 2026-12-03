@@ -1,0 +1,2 @@
+{"at": "2026-10-08T10:45:31", "writer": "offline-templates", "n": 200, "mean": 0.999, "p10": 1.0, "min": 0.9, "item_fails": 0, "pass": true}
+{"at": "2026-10-08T11:03:20", "writer": "ollama:llama3", "n": 20, "mean": 0.972, "p10": 0.867, "min": 0.8, "item_fails": 0, "pass": true, "checks_passed": 4, "first_try": 2}

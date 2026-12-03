@@ -1,0 +1,49 @@
+; TEMPLATE (ENG-086) - Asterisk as a SIP bridge between an Indian telephony provider
+; (Exotel / Plivo / Twilio Elastic SIP / a PRI gateway) and LiveKit SIP. Not deployed or tested here.
+; Use when the provider cannot reach LiveKit directly (static IP / TLS / codec constraints)
+; or when the station already runs Asterisk for its studio phone system.
+
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+
+; ---- inbound from the telephony provider ---------------------------------
+[provider]
+type=endpoint
+transport=transport-udp
+context=from-provider
+disallow=all
+allow=alaw,ulaw              ; 8 kHz narrowband - expect the "phone" sound (ENG-086)
+aors=provider
+direct_media=no
+
+[provider]
+type=aor
+contact=sip:<provider-sip-host>:5060
+
+[provider]
+type=identify
+endpoint=provider
+match=<provider-signalling-IP/CIDR>
+
+; ---- outbound leg to LiveKit SIP ------------------------------------------
+[livekit]
+type=endpoint
+transport=transport-udp
+context=from-livekit
+disallow=all
+allow=opus,alaw,ulaw
+aors=livekit
+outbound_auth=livekit-auth
+direct_media=no
+
+[livekit]
+type=aor
+contact=sip:<your-project>.sip.livekit.cloud
+
+[livekit-auth]
+type=auth
+auth_type=userpass
+username=<sip-user matching livekit_inbound_trunk.json>
+password=<sip-password-from-secret-store>

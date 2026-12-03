@@ -1,0 +1,19 @@
+# Weekend talk hour (program talk_hour): 6 x (song + 5-minute RJ show segment).
+id: talk_hour
+name: Talk hour
+slots:
+  - {kind: station_id}
+  - {kind: disclosure}
+  - {kind: plain, category: A}
+  - {kind: show, duration_s: 300, program: talk_hour}
+  - {kind: plain, category: B}
+  - {kind: show, duration_s: 300, program: talk_hour}
+  - {kind: plain, category: A}
+  - {kind: show, duration_s: 300, program: talk_hour}
+  - {kind: jingle}
+  - {kind: plain, category: C}
+  - {kind: show, duration_s: 300, program: talk_hour}
+  - {kind: plain, category: A}
+  - {kind: show, duration_s: 300, program: talk_hour}
+  - {kind: plain, category: B}
+  - {kind: show, duration_s: 300, program: talk_hour}

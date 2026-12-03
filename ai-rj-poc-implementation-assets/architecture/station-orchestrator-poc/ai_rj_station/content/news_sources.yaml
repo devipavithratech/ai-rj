@@ -1,0 +1,13 @@
+# News brief sources (ENG-056). Disabled by default.
+# IMPORTANT for licensed FM in India: private FM stations may only carry news as permitted by their
+# licence (historically: All India Radio news, relayed unaltered). Keep `enabled: false` on FM until
+# the compliance owner signs off (docs/decisions). Webcast-only deployments can enable feeds they have
+# the right to summarise. Headlines are aired as attributed one-liners, never rewritten into new facts.
+enabled: false
+# Briefs air only at :00 and :30 (timed slots in clocks/schedule.yaml), 3-5 headlines, 45-90 s.
+min_items: 3
+max_items: 5
+ttl_s: 900
+sources:
+  - name: Example Newswire
+    url: https://example.com/rss.xml

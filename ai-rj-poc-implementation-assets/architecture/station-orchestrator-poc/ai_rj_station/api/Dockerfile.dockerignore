@@ -1,0 +1,18 @@
+# BuildKit reads <Dockerfile>.dockerignore next to the Dockerfile (context = project root).
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.env
+.git
+data/
+sample_output/
+docs/
+tests/
+k8s/
+ops/
+web/
+liquidsoap/
+icecast/
+scripts/
+backups/
+secrets/

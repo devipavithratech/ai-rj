@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orchestrator
+  namespace: ai-rj
+spec:
+  replicas: 1   # SINGLETON, deliberately. See "Scaling & HA limitations" in DEPLOYMENT.md:
+  strategy:      # a second orchestrator would double-push to the same Liquidsoap queue and
+    type: Recreate   # write station.db (SQLite — single-writer) from two processes at once.
+  selector:
+    matchLabels: {app: orchestrator}
+  template:
+    metadata:
+      labels: {app: orchestrator}
+    spec:
+      initContainers:
+        # Station content (programs, personas, clocks, guardrails) ships in the API image; copy any
+        # missing files onto the shared volume (CONTENT_DIR=/data/content). No-clobber, so runtime
+        # edits survive restarts; see docs/runbooks/release-rollback.md for forcing a refresh.
+        - name: seed-content
+          image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-api:latest      # built from api/Dockerfile
+          command: ["sh", "-c", "mkdir -p /data/content && cp -rn /content/. /data/content/"]
+          volumeMounts:
+            - {name: data, mountPath: /data}
+        # Idempotent: seeds the synthetic demo library only if /data/music is still empty, so
+        # this is safe to leave in place permanently, including after you've uploaded real music.
+        - name: seed-demo-library
+          image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-orchestrator:latest   # built from orchestrator/Dockerfile
+          command: ["python3", "seed_demo_library.py"]
+          envFrom:
+            - configMapRef: {name: ai-rj-config}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      containers:
+        - name: orchestrator
+          image: REPLACE_WITH_YOUR_REGISTRY/ai-rj-orchestrator:latest
+          command: ["python3", "station.py"]
+          envFrom:
+            - configMapRef: {name: ai-rj-config}
+            - secretRef: {name: ai-rj-secrets}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          resources:
+            # LLM=adk spawns extra MCP subprocesses per agent turn — give it more headroom than
+            # the template/anthropic path if you use that mode. Tune from real usage; these are
+            # starting points, not measured limits (see DEPLOYMENT.md).
+            requests: {cpu: "250m", memory: "512Mi"}
+            limits: {cpu: "1500m", memory: "1500Mi"}
+          startupProbe:
+            # Give it real time to come up: library scan, first LLM/TTS call, first render.
+            exec: {command: ["python3", "healthcheck.py", "--max-age", "180"]}
+            failureThreshold: 30
+            periodSeconds: 10
+          livenessProbe:
+            exec: {command: ["python3", "healthcheck.py", "--max-age", "180"]}
+            periodSeconds: 30
+          readinessProbe:
+            # Readiness (unlike liveness) also requires that the orchestrator can reach Liquidsoap.
+            # Liveness deliberately does NOT: restarting this pod cannot fix a Liquidsoap outage.
+            exec: {command: ["python3", "healthcheck.py", "--max-age", "60", "--require-liquidsoap"]}
+            periodSeconds: 15
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: ai-rj-data}

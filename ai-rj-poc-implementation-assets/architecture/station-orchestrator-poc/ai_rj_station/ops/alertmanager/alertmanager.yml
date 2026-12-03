@@ -1,0 +1,54 @@
+# Alertmanager (ENG-064). This file is a TEMPLATE: ops/alertmanager/entrypoint.sh replaces each
+# ${ALERT_*} below from the environment (or from ALERT_*_FILE, a mounted secret) and starts
+# Alertmanager on the result, so no pager key or webhook URL lives in git. Unset values fall back to
+# example.invalid placeholders (delivery then fails and is logged; the config still loads).
+#
+#   severity=critical  -> oncall-pager: PagerDuty Events API v2 (ALERT_PAGERDUTY_ROUTING_KEY, the
+#                         integration key of a PagerDuty service; ALERT_PAGERDUTY_URL only to point it at
+#                         a PagerDuty-compatible endpoint such as Opsgenie's/Grafana OnCall's or a test
+#                         sink) AND a webhook (ALERT_ONCALL_WEBHOOK_URL: Slack/Teams/WhatsApp bridge,
+#                         phone-call service ...). Repeats every 30 min until resolved.
+#   everything else    -> team-chat webhook (ALERT_TEAM_WEBHOOK_URL), every 4 h.
+# Silence on air / emergency rotation are critical (Plan §8.4: page on-call). Check the routing with
+#   amtool config routes test --config.file=<rendered> severity=critical      (ops/check_configs.sh)
+route:
+  receiver: team-chat
+  group_by: [alertname, severity]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: oncall-pager
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 30m
+    - matchers: ['severity="warning"']
+      receiver: team-chat
+
+inhibit_rules:
+  # Dead air already pages; don't also notify every downstream warning.
+  - source_matchers: ['alertname="ListenerProbeFailed"']
+    target_matchers: ['severity="warning"']
+    equal: [station]
+
+receivers:
+  - name: oncall-pager
+    pagerduty_configs:
+      - routing_key: '${ALERT_PAGERDUTY_ROUTING_KEY}'
+        url: '${ALERT_PAGERDUTY_URL}'
+        send_resolved: true
+        severity: critical
+        client: AI-RJ Alertmanager
+        description: '[{{ .Status | toUpper }}] {{ .CommonLabels.alertname }}: {{ .CommonAnnotations.summary }}'
+        details:
+          station: '{{ .CommonLabels.station }}'
+          runbook: '{{ .CommonAnnotations.runbook }}'
+          firing: '{{ .Alerts.Firing | len }}'
+    webhook_configs:
+      - url: '${ALERT_ONCALL_WEBHOOK_URL}'
+        send_resolved: true
+  - name: team-chat
+    webhook_configs:
+      - url: '${ALERT_TEAM_WEBHOOK_URL}'
+        send_resolved: true

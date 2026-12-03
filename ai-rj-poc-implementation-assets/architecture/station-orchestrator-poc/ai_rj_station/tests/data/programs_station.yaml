@@ -1,0 +1,307 @@
+# Programs (ENG-102): who hosts when, in which voice and language, with which clock.
+# Each 1-hour program can have its own persona + voice. `approval: required` holds every spoken
+# segment until a producer approves it in the admin console (ENG-054); if the look-ahead buffer runs
+# low before approval, the segment is replaced by music (never aired unapproved).
+#
+# `show` describes the long-form segment (ENG-077) used by the `show` clock slot — e.g. the
+# "5-minute RJ segment after every 5-minute song" format: block seconds add up to target_s.
+#
+# Station schedule: managed in the admin console (Programs tab, /api/admin/programs). `host` is the
+# presenter shown on the schedule (display only; the AI host keeps its own persona and voice).
+# `enabled: false` keeps a program here without airing or listing it. Hours no program covers fall
+# back to `default_program` (station.yaml), which never appears on the public schedule.
+programs:
+  - id: nallirvu_paadalgal
+    name: "நள்ளிரவு பாடல்கள்"
+    host: ""
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "01:00", end: "05:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: dhinamum_oru_kovil
+    name: "தினமும் ஒரு கோவில்"
+    host: "RJ.ks. சிவ ஜெயா"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "06:00", end: "07:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: rasipalan_aanmeegam
+    name: "ராசிபலன் ஆன்மீகம் மகாபாரதம்"
+    host: "RJ Vaijayanthi"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "08:00", end: "09:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: coffee_with_priya
+    name: "Coffee with Priya"
+    host: "RJ priya"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat], start: "09:00", end: "10:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: enniya_thunika
+    name: "எண்ணிய துணிக"
+    host: "RJ Sudha Nandhini"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "10:00", end: "11:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: nanbargalin_viruppam
+    name: "நண்பர்களின் விருப்பம்"
+    host: "RJ vijaya sekar"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [sat, sun], start: "10:00", end: "11:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: chinnanjiru_kiliye
+    name: "சின்னஞ்சிறு கிளியே"
+    host: "RJ JANET"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "12:00", end: "13:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: thendral_gaanam
+    name: "தென்றல் கானம்"
+    host: "RJ S. USHA"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "14:00", end: "15:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: janaanis_junction
+    name: "Janaani's Junction"
+    host: "RJ JanaaniShree"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "15:00", end: "16:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: manathin_kural
+    name: "மனதின் குரல்"
+    host: "RJ Rani"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "16:00", end: "17:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: isaiyodu_naan
+    name: "இசையோடு நான்"
+    host: "RJ Aparna Ramji"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "17:00", end: "18:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: kadhal_nila
+    name: "காதல் நிலா"
+    host: "RJ sumi srilanga"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "18:00", end: "19:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: nilavodu_naan
+    name: "Rj ஷோபனாவின் நிலவோடு நான்"
+    host: ""
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "19:00", end: "20:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: raagangal_sugamanadhu
+    name: "ராகங்கள் சுகமானது"
+    host: "Rj miuru"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat], start: "20:00", end: "21:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: enakkul_oruthi
+    name: "எனக்குள் ஒருத்தி"
+    host: "RJ பொன் செல்வி"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [sat, sun], start: "20:00", end: "21:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: dhinam_oru_thalaippu
+    name: "தினம் ஒரு தலைப்பு"
+    host: "RJ Kavitha"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat], start: "21:00", end: "22:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: namma_ooru_ragasiyangal
+    name: "namma ooru ragasiyangal"
+    host: "RJ meena omen"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "21:00", end: "22:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: mayakkum_isai
+    name: "மயக்கும் இசை"
+    host: "RJ தீக்ஷா"
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "22:00", end: "23:00"}
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm
+
+  - id: morning_magic
+    enabled: false            # earlier demo program, kept for its show format
+    name: Morning Magic
+    persona: rj_nila
+    voice: nila_en
+    language: English with light Tamil words
+    schedule:
+      - {days: [mon, tue, wed, thu, fri], start: "06:00", end: "10:00"}
+    clock: morning_drive
+    approval: auto
+    topics: morning
+    bed: warm
+
+  - id: talk_hour
+    enabled: false            # earlier demo program, kept for its show format
+    name: Nila's Talk Hour
+    description: One-hour show, 6 x (song + 5-minute RJ segment).
+    persona: rj_nila
+    voice: nila_ta
+    language: Tamil
+    schedule:
+      - {days: [sat, sun], start: "10:00", end: "11:00"}
+    clock: talk_hour
+    approval: required
+    topics: weekend
+    bed: warm
+    show:
+      target_s: 300
+      blocks:
+        - {id: back_announce, seconds: 25}
+        - {id: topic, seconds: 75}
+        - {id: listener_corner, seconds: 60, optional: true}
+        - {id: local_info, seconds: 40}
+        - {id: sponsor, seconds: 35, optional: true}
+        - {id: trivia, seconds: 40}
+        - {id: tease, seconds: 25}
+
+  - id: night_owls
+    enabled: false            # earlier demo program, kept for its show format
+    name: Night Owls
+    persona: rj_arjun
+    voice: arjun_ta
+    language: Tamil
+    schedule:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], start: "22:00", end: "02:00"}
+    clock: night
+    approval: auto
+    topics: night
+    bed: calm
+
+  - id: all_day
+    name: AI-RJ All Day
+    persona: rj_nila
+    voice: nila_en
+    language: English
+    schedule: []              # default program: everything not covered above
+    clock: default_hour
+    approval: auto
+    topics: general
+    bed: warm

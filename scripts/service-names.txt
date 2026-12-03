@@ -1,0 +1,4 @@
+orchestrator:8000
+icecast:8000
+liquidsoap:1234
+web-player:3000

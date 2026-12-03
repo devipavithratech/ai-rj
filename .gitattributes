@@ -1,0 +1,14 @@
+# Line endings that must not depend on the developer's OS or core.autocrlf setting.
+# Shell scripts, Liquidsoap and container files run inside Linux containers or Git Bash,
+# where CRLF breaks them ("$'\r': command not found", "exec /entrypoint.sh: no such file").
+*.sh            text eol=lf
+/airj           text eol=lf
+*.liq           text eol=lf
+Dockerfile*     text eol=lf
+*.tmpl          text eol=lf
+.env.example    text eol=lf
+*.env.example   text eol=lf
+
+# Windows-only launchers.
+*.ps1           text eol=crlf
+*.cmd           text eol=crlf

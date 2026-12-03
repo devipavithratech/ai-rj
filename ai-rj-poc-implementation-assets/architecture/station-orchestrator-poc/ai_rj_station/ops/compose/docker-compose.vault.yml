@@ -1,0 +1,110 @@
+# DEV HashiCorp Vault as the secret source (ENG-099). NOT a production Vault: dev mode keeps
+# everything in memory and unseals with a known root token. Production: a real Vault/HCP cluster,
+# Kubernetes auth (VAULT_K8S_ROLE) or AppRole with response-wrapped secret_ids.
+#
+#   docker compose -f docker-compose.yml -f ops/compose/docker-compose.vault.yml up -d
+#
+# Flow: vault (dev server) -> vault-seed (KV secret/ai-rj with random values, read-only policy,
+# AppRole ai-rj, role_id/secret_id into the vault_auth volume) -> vault-render (renders the secrets
+# Icecast/Liquidsoap need into files, they keep using *_FILE) -> orchestrator + api read Vault
+# directly through paths.secret() -> orchestrator/vault_secrets.py (VAULT_ADDR set).
+# Inspect: docker compose exec vault vault kv get secret/ai-rj   (VAULT_TOKEN=dev-root-token)
+# Rotate:  docker compose exec vault vault kv patch secret/ai-rj icecast_source_password=<new>, then
+#          `docker compose run --rm vault-render` + restart icecast and liquidsoap; the orchestrator/API
+#          pick the new value up within VAULT_CACHE_TTL_S. Runbook: docs/runbooks/secret-rotation.md.
+# Paths are relative to the project dir (<POC>), like the secrets overlay.
+x-vault-client: &vault-client
+  VAULT_ADDR: http://vault:8200
+  VAULT_ROLE_ID_FILE: /run/vault-auth/role_id
+  VAULT_SECRET_ID_FILE: /run/vault-auth/secret_id
+  VAULT_KV_MOUNT: secret
+  VAULT_SECRET_PATH: ai-rj
+  VAULT_CACHE_TTL_S: "300"
+  VAULT_REQUIRED: ${VAULT_REQUIRED:-1}       # fail closed: no silent fallback to the env defaults
+
+services:
+  vault:
+    image: hashicorp/vault:2.1.2
+    command: ["server", "-dev", "-dev-listen-address=0.0.0.0:8200"]
+    cap_add: [IPC_LOCK]
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: ${VAULT_DEV_ROOT_TOKEN:-dev-root-token}
+      VAULT_ADDR: http://127.0.0.1:8200
+      VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN:-dev-root-token}
+    ports:
+      - "127.0.0.1:8200:8200"
+    healthcheck:
+      test: ["CMD", "vault", "status"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  vault-seed:
+    image: hashicorp/vault:2.1.2
+    entrypoint: ["sh", "/ops/vault/seed.sh"]
+    environment:
+      VAULT_ADDR: http://vault:8200
+      VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN:-dev-root-token}
+      AUTH_OUT: /vault-auth
+      SEED_ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./ops/vault:/ops/vault:ro
+      - vault_auth:/vault-auth
+    depends_on:
+      vault:
+        condition: service_healthy
+
+  vault-render:
+    build: ./orchestrator
+    command: ["python", "vault_secrets.py", "render", "--out", "/run/vault-secrets",
+              "ICECAST_SOURCE_PASSWORD", "ICECAST_ADMIN_PASSWORD", "ICECAST_RELAY_PASSWORD",
+              "HARBOR_PASSWORD", "INTERNAL_TOKEN"]
+    environment: *vault-client
+    volumes:
+      - vault_auth:/run/vault-auth:ro
+      - vault_secrets:/run/vault-secrets
+    depends_on:
+      vault-seed:
+        condition: service_completed_successfully
+
+  icecast:
+    environment:
+      ICECAST_SOURCE_PASSWORD_FILE: /run/vault-secrets/icecast_source_password
+      ICECAST_ADMIN_PASSWORD_FILE: /run/vault-secrets/icecast_admin_password
+      ICECAST_RELAY_PASSWORD_FILE: /run/vault-secrets/icecast_relay_password
+    volumes:
+      - vault_secrets:/run/vault-secrets:ro
+    depends_on:
+      vault-render:
+        condition: service_completed_successfully
+
+  liquidsoap:
+    environment:
+      ICECAST_SOURCE_PASSWORD_FILE: /run/vault-secrets/icecast_source_password
+      HARBOR_PASSWORD_FILE: /run/vault-secrets/harbor_password
+      INTERNAL_TOKEN_FILE: /run/vault-secrets/internal_token
+    volumes:
+      - vault_secrets:/run/vault-secrets:ro
+    depends_on:
+      vault-render:
+        condition: service_completed_successfully
+
+  orchestrator:
+    environment: *vault-client
+    volumes:
+      - vault_auth:/run/vault-auth:ro
+    depends_on:
+      vault-seed:
+        condition: service_completed_successfully
+
+  api:
+    environment: *vault-client
+    volumes:
+      - vault_auth:/run/vault-auth:ro
+    depends_on:
+      vault-seed:
+        condition: service_completed_successfully
+
+volumes:
+  vault_auth:
+  vault_secrets:
