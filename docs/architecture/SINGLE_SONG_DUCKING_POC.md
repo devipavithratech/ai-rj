@@ -23,7 +23,7 @@ Outputs land in `./out`: `neon_monsoon_with_rj.mp3`, `.wav`, `report.json`, `duc
 
 ### Use the real LLM and a neural voice
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...           # optional: RJ_LLM_MODEL=<model id> to override (default claude-sonnet-5)
+export ANTHROPIC_API_KEY=your_anthropic_api_key_heresk-ant-...           # optional: RJ_LLM_MODEL=<model id> to override (default claude-sonnet-5)
 python rj_poc.py demo --llm anthropic --tts edge --voice en-IN-NeerjaNeural --plot \
     --time 07:42 --weather "29 C, partly cloudy" --dedication Priya "Happy birthday Anna!"
 ```

@@ -28,7 +28,7 @@ if [ -n "$args" ]; then
   echo "seeded:$(for a in $args; do printf ' %s' "${a%%=*}"; done)"
 fi
 # Optional: put the Anthropic key in Vault too (only if given; never generated).
-if [ -n "${SEED_ANTHROPIC_API_KEY:-}" ]; then vault kv patch secret/ai-rj anthropic_api_key="$SEED_ANTHROPIC_API_KEY" >/dev/null; fi
+if [ -n "${SEED_ANTHROPIC_API_KEY:-}" ]; then vault kv patch secret/ai-rj ANTHROPIC_API_KEY=your_anthropic_api_key_here"$SEED_ANTHROPIC_API_KEY" >/dev/null; fi
 
 vault policy write ai-rj "$POLICY" >/dev/null
 vault auth list -format=json | grep -q '"approle/"' || vault auth enable approle >/dev/null

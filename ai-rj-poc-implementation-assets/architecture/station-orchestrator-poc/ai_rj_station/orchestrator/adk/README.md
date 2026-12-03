@@ -69,7 +69,7 @@ that protected the original single-call LLM protects this one too.
 
 ```bash
 pip install -r orchestrator/requirements.txt   # now includes google-adk, mcp, pydantic, anyio
-export GOOGLE_API_KEY=...                      # https://ai.google.dev/gemini-api/docs/api-key
+export GOOGLE_API_KEY=your_google_api_key_here...                      # https://ai.google.dev/gemini-api/docs/api-key
 export LLM=adk
 python orchestrator/station.py                 # or: docker compose up --build, with LLM=adk in .env
 ```

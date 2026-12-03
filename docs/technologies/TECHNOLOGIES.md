@@ -443,7 +443,7 @@ flowchart TD
    - Configure `.env`:
      ```ini
      LLM=adk
-     GOOGLE_API_KEY=AIzaSy...
+     GOOGLE_API_KEY=your_google_api_key_hereAIzaSy...
      ADK_MODEL=gemini-flash-latest
      ```
 2. **Option 2: Local Ollama (Zero Cloud Dependency)**:

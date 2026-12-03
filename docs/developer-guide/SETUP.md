@@ -231,7 +231,7 @@ The default `LLM=auto` uses Claude when `ANTHROPIC_API_KEY` is set, and the offl
 2. **Google ADK Multi-Agent Mode (Recommended for Advanced AI)**:
    ```ini
    LLM=adk
-   GOOGLE_API_KEY=your_gemini_api_key_here
+   GOOGLE_API_KEY=your_google_api_key_hereyour_gemini_api_key_here
    ADK_MODEL=gemini-flash-latest
    ```
    Spawns the Google ADK multi-agent pipeline (`dj_agent`, `break_agent`, `moderation_agent`, `station_supervisor`) connected to MCP servers and RAG store.
@@ -239,7 +239,7 @@ The default `LLM=auto` uses Claude when `ANTHROPIC_API_KEY` is set, and the offl
 3. **Anthropic Claude Mode**:
    ```ini
    LLM=anthropic
-   ANTHROPIC_API_KEY=your_anthropic_api_key_here
+   ANTHROPIC_API_KEY=your_anthropic_api_key_hereyour_anthropic_api_key_here
    RJ_LLM_MODEL=claude-opus-5-5
    ```
    `claude-opus-5-5` is the compose default. `configs/local.env.example` still contains an older model ID, so set `RJ_LLM_MODEL` explicitly (or delete the line) after copying it.

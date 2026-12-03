@@ -12,7 +12,7 @@ VAD (Silero), turn-taking and barge-in are LiveKit's (AgentSession handles inter
 
 Run (see realtime/README.md):
   pip install "livekit-agents[silero,deepgram,anthropic]~=1.0"   (+ a TTS plugin, e.g. azure / elevenlabs)
-  export LIVEKIT_URL=wss://... LIVEKIT_API_KEY=... LIVEKIT_API_SECRET=... DEEPGRAM_API_KEY=... ANTHROPIC_API_KEY=...
+  export LIVEKIT_URL=wss://... LIVEKIT_API_KEY=... LIVEKIT_API_SECRET=... DEEPGRAM_API_KEY=... ANTHROPIC_API_KEY=your_anthropic_api_key_here...
   python -m realtime.livekit_agent dev        # from <POC>
 """
 from __future__ import annotations
